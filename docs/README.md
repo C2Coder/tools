@@ -17,6 +17,6 @@ Text/URL, Wi-Fi (`WIFI:`), contact (vCard 3.0), e-mail (`mailto:`), SMS (`SMSTO:
 Pure numeric / alphanumeric payloads use the denser QR modes automatically.
 
 ## Geometry
-All shapes are built as one path per colour, directly in output units, with every contour clockwise and no holes (finder rings are two hole-free halves). The same path data is used for the preview, PNG/JPG (canvas `Path2D`, pixel-snapped to whole pixels per module) and SVG.
+All shapes are built as one path per color, directly in output units, with every contour clockwise and no holes (finder rings are two hole-free halves). The same path data is used for the preview, PNG/JPG (canvas `Path2D`, pixel-snapped to whole pixels per module) and SVG.
 
 KiCad export: `width/height` in mm, coordinates in mm (physical size slider = whole image incl. quiet zone), single black path, no background, no transforms, no holes, no strokes. Import with File -> Import -> Graphics onto silkscreen / copper. Warns when module pitch < 0.4 mm.

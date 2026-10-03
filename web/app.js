@@ -119,7 +119,7 @@ function payload() {
 }
 
 /* ---------------- geometry ----------------
- * Everything is one path per colour, built in module units and written
+ * Everything is one path per color, built in module units and written
  * straight in output units (no transforms). All contours run clockwise and
  * never overlap or contain holes, so the same path fills correctly in a
  * canvas, a browser and KiCad's SVG importer.
@@ -197,7 +197,7 @@ const DOTS = {
   vbars: (p, n, on) => runs(n, on, false, (x, y, len) => rrect(p, x + .1, y + .04, .8, len - .08, [.4, .4, .4, .4])),
 };
 
-// corner radii for the 7x7 frame and 3x3 centre; `k` = 0 top-left, 1 top-right, 2 bottom-left
+// corner radii for the 7x7 frame and 3x3 center; `k` = 0 top-left, 1 top-right, 2 bottom-left
 const leaf = (R, k) => k === 0 ? [R, 0, R, 0] : [0, R, 0, R];
 const pointy = (R, k) => [[R, R, 0, R], [R, R, R, 0], [R, 0, R, R]][k];
 const EYE_O = {
@@ -245,11 +245,17 @@ function matrix(text, ecc) {
 
 /* ---------------- output ---------------- */
 
+// typed value, clamped to the number input's own min/max
+function num(id, def) {
+  const e = $(id), v = parseFloat(e.value);
+  return isFinite(v) ? Math.min(+e.max, Math.max(+e.min, v)) : def;
+}
+
 const opts = () => ({
   fg: $('fg').value, bg: $('bg').value,
   eye: $('eyelink').checked ? $('fg').value : $('eye').value,
   transp: $('transp').checked,
-  size: +$('size').value, margin: +$('margin').value, mm: +$('mm').value,
+  size: num('size_n', 1024), margin: Math.round(num('margin_n', 4)), mm: num('mm_n', 20),
 });
 
 function svgStd(m, o, sized) {
@@ -261,7 +267,7 @@ function svgStd(m, o, sized) {
     (o.transp ? '' : `<rect width="${t}" height="${t}" fill="${o.bg}"/>`) + paths + '</svg>';
 }
 
-// KiCad: millimetres, one black path, no background/transforms/holes.
+// KiCad: millimeters, one black path, no background/transforms/holes.
 function svgKicad(m, o) {
   const t = m.n + 2 * o.margin, g = geometry(m, o.mm / t, o.margin);
   return `<?xml version="1.0" encoding="UTF-8"?>\n` +
@@ -296,8 +302,6 @@ function render() {
   $('eye').closest('.sw').classList.toggle('off', $('eyelink').checked);
   $('bg').closest('.sw').classList.toggle('off', o.transp);
   if ($('eyelink').checked) $('eye').value = o.fg;
-  $('margin_v').textContent = o.margin + ' mod';
-  $('mm_v').textContent = o.mm + ' mm';
 
   let text;
   try {
@@ -316,7 +320,6 @@ function render() {
   const { m } = last, t = m.n + 2 * o.margin, px = rasterPx(m, o), pitch = o.mm / t;
   $('stage').innerHTML = svgStd(m, o, false);
   $('stage').classList.toggle('transp', o.transp);
-  $('size_v').textContent = px + ' px';
   $('dimx').textContent = `${px} px · ${t} mod`;
   $('dimy').textContent = `${o.mm} mm`;
   $('meta').innerHTML = [['ver', m.version], ['ecc', S.ecc], ['mode', m.mode.toLowerCase()],
@@ -395,10 +398,30 @@ picks('eyei', Object.keys(EYE_I), (p, k) => k === 'diamond' ? diamond(p, 0, 0, 3
 const PRESETS = [['#141414', '#ffffff'], ['#0b2545', '#f2efe6'], ['#ff5a1f', '#ffffff'], ['#1d5c3a', '#eaf4ea'],
   ['#5b2a86', '#f5effb'], ['#b3123a', '#fff4f0'], ['#00576b', '#e6f6f8'], ['#3a3a3a', '#f4e04d']];
 $('presets').innerHTML = PRESETS.map(([f, b]) =>
-  `<button type="button" data-f="${f}" data-b="${b}" title="${f} on ${b}" style="background:linear-gradient(135deg, ${f} 50%, ${b} 50%)"></button>`).join('');
-$('presets').querySelectorAll('button').forEach(b => b.onclick = () => {
-  $('fg').value = b.dataset.f; $('bg').value = b.dataset.b; $('transp').checked = false; render();
+  `<button type="button" data-f="${f}" data-b="${b}" title="${f} on ${b}"></button>`).join('');
+$('presets').querySelectorAll('button').forEach(b => {
+  // set through CSSOM - inline style attributes are blocked by the CSP
+  b.style.background = `linear-gradient(135deg, ${b.dataset.f} 50%, ${b.dataset.b} 50%)`;
+  b.onclick = () => {
+    $('fg').value = b.dataset.f; $('bg').value = b.dataset.b; $('transp').checked = false; render();
+  };
 });
+
+// slider <-> typed number
+for (const id of ['size', 'margin', 'mm']) {
+  const r = $(id), n = $(id + '_n');
+  r.addEventListener('input', () => { n.value = r.value; });
+  n.addEventListener('input', () => { if (n.value !== '') r.value = n.value; });
+}
+
+$('theme').onclick = () => {
+  const dark = document.documentElement.dataset.theme
+    ? document.documentElement.dataset.theme === 'dark'
+    : matchMedia('(prefers-color-scheme: dark)').matches;
+  const t = dark ? 'light' : 'dark';
+  document.documentElement.dataset.theme = t;
+  try { localStorage.setItem('qr-theme', t); } catch {}
+};
 
 segmented($('types'), 'type');
 segmented($('paystd'), 'paystd');
@@ -434,6 +457,7 @@ function load() {
     const e = $(id);
     if (e) e.type === 'checkbox' ? (e.checked = v) : (e.value = v);
   }
+  for (const id of ['size', 'margin', 'mm']) if (!(id + '_n' in (st.fields || {}))) $(id + '_n').value = $(id).value;
 }
 
 load();

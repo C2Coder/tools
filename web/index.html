@@ -12,10 +12,15 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<script src="theme.js"></script>
 </head>
 <body>
 <header class="bar">
   <a class="mark" href="/"><span class="mark-sq"></span><span>qr<span class="dim">.c2coder.eu</span></span></a>
+  <button type="button" class="theme" id="theme" title="Toggle light / dark">
+    <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></svg>
+    <svg class="moon" viewBox="0 0 24 24"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>
+  </button>
 </header>
 
 <form id="f" class="layout" autocomplete="off" onsubmit="return false">
@@ -115,7 +120,7 @@
       <button type="button" class="btn primary" data-dl="png">PNG</button>
       <button type="button" class="btn" data-dl="jpg">JPG</button>
       <button type="button" class="btn" data-dl="svg">SVG</button>
-      <button type="button" class="btn kicad" data-dl="kicad" title="Single-colour SVG in millimetres, no background, no holes, no transforms - for File → Import → Graphics">KiCad</button>
+      <button type="button" class="btn kicad" data-dl="kicad" title="Single-color SVG in millimeters, no background, no holes, no transforms - for File → Import → Graphics">KiCad</button>
       <button type="button" class="btn ghost" id="copy" title="Copy PNG to clipboard">Copy</button>
     </div>
   </section>
@@ -132,13 +137,13 @@
         <div class="picks sm" id="eyeo" data-name="eyeo"></div>
       </div>
       <div>
-        <h3>Eye centre</h3>
+        <h3>Eye center</h3>
         <div class="picks sm" id="eyei" data-name="eyei"></div>
       </div>
     </div>
 
     <div class="group">
-      <h3>Colour</h3>
+      <h3>Color</h3>
       <div class="colors">
         <label class="sw"><input type="color" id="fg" value="#141414"><span>Modules</span><code id="fg_v"></code></label>
         <label class="sw"><input type="color" id="eye" value="#141414"><span>Eyes</span><code id="eye_v"></code></label>
@@ -154,9 +159,9 @@
 
     <div class="group">
       <h3>Size</h3>
-      <label class="rng"><span>Image</span><input type="range" id="size" min="128" max="4096" step="16" value="1024"><code id="size_v"></code></label>
-      <label class="rng"><span>Quiet zone</span><input type="range" id="margin" min="0" max="10" step="1" value="4"><code id="margin_v"></code></label>
-      <label class="rng"><span>Physical</span><input type="range" id="mm" min="5" max="100" step="0.5" value="20"><code id="mm_v"></code></label>
+      <label class="rng"><span>Image</span><input type="range" id="size" min="128" max="4096" step="16" value="1024"><span class="num"><input type="number" id="size_n" min="64" max="8192" step="1" value="1024"><i>px</i></span></label>
+      <label class="rng"><span>Quiet zone</span><input type="range" id="margin" min="0" max="10" step="1" value="4"><span class="num"><input type="number" id="margin_n" min="0" max="20" step="1" value="4"><i>mod</i></span></label>
+      <label class="rng"><span>Physical</span><input type="range" id="mm" min="5" max="100" step="0.5" value="20"><span class="num"><input type="number" id="mm_n" min="3" max="300" step="0.1" value="20"><i>mm</i></span></label>
       <div class="warn" id="mmwarn" hidden></div>
     </div>
 

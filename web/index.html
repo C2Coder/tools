@@ -3,8 +3,42 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>QR generator</title>
-<meta name="description" content="QR code generator - text, Wi-Fi, contacts, QR Platba and SEPA payments. PNG, JPG, SVG and KiCad export.">
+<title>QR Code Generator - free, SVG, PNG, Wi-Fi, vCard, QR Platba</title>
+<meta name="description" content="Free QR code generator that runs in your browser. Text, URL, Wi-Fi, vCard contact, e-mail, SMS, location, QR Platba and SEPA payments. Custom styles and colors, export to SVG, PNG, JPG and KiCad.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://qr.c2coder.eu/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="qr.c2coder.eu">
+<meta property="og:title" content="QR Code Generator - free, SVG, PNG, Wi-Fi, vCard, QR Platba">
+<meta property="og:description" content="Free QR code generator that runs in your browser. Wi-Fi, vCard, QR Platba, SEPA and more. Export to SVG, PNG, JPG and KiCad.">
+<meta property="og:url" content="https://qr.c2coder.eu/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="QR Code Generator - free, SVG, PNG, Wi-Fi, vCard, QR Platba">
+<meta name="twitter:description" content="Free QR code generator that runs in your browser. Wi-Fi, vCard, QR Platba, SEPA and more. Export to SVG, PNG, JPG and KiCad.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "QR Code Generator",
+  "url": "https://qr.c2coder.eu/",
+  "description": "Free QR code generator that runs in your browser. Text, Wi-Fi, vCard, QR Platba, SEPA and more, exported as SVG, PNG, JPG or KiCad graphics.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+  "featureList": [
+    "Text and URL QR codes",
+    "Wi-Fi QR codes",
+    "vCard contact QR codes",
+    "E-mail, SMS, phone and location QR codes",
+    "QR Platba (Czech payment) QR codes",
+    "SEPA (EPC) payment QR codes",
+    "Custom module shapes, eyes and colors",
+    "Export to SVG, PNG and JPG",
+    "KiCad graphics export in millimeters"
+  ]
+}
+</script>
 <meta name="theme-color" content="#f3f0e8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#121211" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -13,15 +47,21 @@
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <script src="theme.js"></script>
+<script src="analytics.js" defer></script>
 </head>
 <body>
 <header class="bar">
   <a class="mark" href="/"><span class="mark-sq"></span><span>qr<span class="dim">.c2coder.eu</span></span></a>
+  <div class="tools">
+  <a class="lnk" href="/api/docs">API</a>
+  <button type="button" class="lnk" id="cookies">Cookies</button>
   <button type="button" class="theme" id="theme" title="Toggle light / dark">
     <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></svg>
     <svg class="moon" viewBox="0 0 24 24"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>
   </button>
+  </div>
 </header>
+<h1 class="sr-only">QR Code Generator</h1>
 
 <form id="f" class="layout" autocomplete="off" onsubmit="return false">
 
@@ -176,6 +216,12 @@
     </div>
   </section>
 </form>
+
+<div class="consent" id="consent" hidden>
+  <span>Analytics cookies help me see how the site is used.</span>
+  <button type="button" class="btn" id="consent_no">Decline</button>
+  <button type="button" class="btn primary" id="consent_yes">Accept</button>
+</div>
 
 <script src="qrcode.js"></script>
 <script src="app.js"></script>

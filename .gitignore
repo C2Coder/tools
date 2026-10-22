@@ -1,2 +1,5 @@
 docs/superpowers/
 .playwright-mcp/
+.venv/
+__pycache__/
+.pytest_cache/

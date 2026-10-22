@@ -3,39 +3,58 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>QR Code Generator - free, SVG, PNG, Wi-Fi, vCard, QR Platba</title>
-<meta name="description" content="Free QR code generator that runs in your browser. Text, URL, Wi-Fi, vCard contact, e-mail, SMS, location, QR Platba and SEPA payments. Custom styles and colors, export to SVG, PNG, JPG and KiCad.">
+<title>C2Coder QR Code Generator - Free SVG, Wi-Fi, QR Platba, API</title>
+<meta name="description" content="Free QR code generator by C2Coder: Wi-Fi QR, QR Platba, SEPA, vCard, text and URL. Export SVG, PNG, JPG or KiCad. Runs in your browser, with a free API.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://qr.c2coder.eu/">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="qr.c2coder.eu">
-<meta property="og:title" content="QR Code Generator - free, SVG, PNG, Wi-Fi, vCard, QR Platba">
-<meta property="og:description" content="Free QR code generator that runs in your browser. Wi-Fi, vCard, QR Platba, SEPA and more. Export to SVG, PNG, JPG and KiCad.">
+<meta property="og:site_name" content="C2Coder QR">
+<meta property="og:title" content="C2Coder QR Code Generator - Free SVG, Wi-Fi, QR Platba, API">
+<meta property="og:description" content="Free QR code generator by C2Coder: Wi-Fi QR, QR Platba, SEPA, vCard, text and URL. Export SVG, PNG, JPG or KiCad. Runs in your browser, with a free API.">
 <meta property="og:url" content="https://qr.c2coder.eu/">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="QR Code Generator - free, SVG, PNG, Wi-Fi, vCard, QR Platba">
-<meta name="twitter:description" content="Free QR code generator that runs in your browser. Wi-Fi, vCard, QR Platba, SEPA and more. Export to SVG, PNG, JPG and KiCad.">
+<meta name="twitter:title" content="C2Coder QR Code Generator - Free SVG, Wi-Fi, QR Platba, API">
+<meta name="twitter:description" content="Free QR code generator by C2Coder: Wi-Fi QR, QR Platba, SEPA, vCard, text and URL. Export SVG, PNG, JPG or KiCad. Runs in your browser, with a free API.">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebApplication",
-  "name": "QR Code Generator",
-  "url": "https://qr.c2coder.eu/",
-  "description": "Free QR code generator that runs in your browser. Text, Wi-Fi, vCard, QR Platba, SEPA and more, exported as SVG, PNG, JPG or KiCad graphics.",
-  "applicationCategory": "UtilitiesApplication",
-  "operatingSystem": "Any",
-  "browserRequirements": "Requires JavaScript",
-  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
-  "featureList": [
-    "Text and URL QR codes",
-    "Wi-Fi QR codes",
-    "vCard contact QR codes",
-    "E-mail, SMS, phone and location QR codes",
-    "QR Platba (Czech payment) QR codes",
-    "SEPA (EPC) payment QR codes",
-    "Custom module shapes, eyes and colors",
-    "Export to SVG, PNG and JPG",
-    "KiCad graphics export in millimeters"
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://qr.c2coder.eu/#app",
+      "name": "C2Coder QR Code Generator",
+      "alternateName": "QR Code Generator",
+      "url": "https://qr.c2coder.eu/",
+      "description": "Free QR code generator that runs in your browser. Text, Wi-Fi, vCard, QR Platba, SEPA and more, exported as SVG, PNG, JPG or KiCad graphics.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "creator": { "@type": "Person", "name": "C2Coder", "url": "https://c2coder.eu/" },
+      "isPartOf": { "@type": "WebSite", "name": "C2Coder", "url": "https://c2coder.eu/" },
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+      "featureList": [
+        "Text and URL QR codes",
+        "Wi-Fi QR codes",
+        "vCard contact QR codes",
+        "E-mail, SMS, phone and location QR codes",
+        "QR Platba (Czech payment) QR codes",
+        "SEPA (EPC) payment QR codes",
+        "Custom module shapes, eyes and colors",
+        "Export to SVG, PNG and JPG",
+        "KiCad graphics export in millimeters",
+        "Free QR code API"
+      ]
+    },
+    {
+      "@type": "WebAPI",
+      "name": "C2Coder QR Code API",
+      "url": "https://qr.c2coder.eu/api/docs",
+      "documentation": "https://qr.c2coder.eu/api/docs",
+      "description": "Free QR code API that returns SVG or PNG from a plain GET request. No key or sign-up.",
+      "provider": { "@id": "https://qr.c2coder.eu/#app" }
+    }
   ]
 }
 </script>
@@ -54,6 +73,7 @@
   <a class="mark" href="/"><span class="mark-sq"></span><span>qr<span class="dim">.c2coder.eu</span></span></a>
   <div class="tools">
   <a class="lnk" href="/api/docs">API</a>
+  <a class="lnk" href="https://c2coder.eu">C2Coder</a>
   <button type="button" class="lnk" id="cookies">Cookies</button>
   <button type="button" class="theme" id="theme" title="Toggle light / dark">
     <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></svg>
@@ -61,7 +81,7 @@
   </button>
   </div>
 </header>
-<h1 class="sr-only">QR Code Generator</h1>
+<h1 class="sr-only">Free QR Code Generator by C2Coder</h1>
 
 <form id="f" class="layout" autocomplete="off" onsubmit="return false">
 
@@ -168,22 +188,22 @@
   <!-- STYLE -->
   <section class="panel style">
     <div class="group">
-      <h3>Modules</h3>
+      <h2>Modules</h2>
       <div class="picks" id="dots" data-name="dots"></div>
     </div>
     <div class="group two">
       <div>
-        <h3>Eye frame</h3>
+        <h2>Eye frame</h2>
         <div class="picks sm" id="eyeo" data-name="eyeo"></div>
       </div>
       <div>
-        <h3>Eye center</h3>
+        <h2>Eye center</h2>
         <div class="picks sm" id="eyei" data-name="eyei"></div>
       </div>
     </div>
 
     <div class="group">
-      <h3>Color</h3>
+      <h2>Color</h2>
       <div class="colors">
         <label class="sw"><input type="color" id="fg" value="#141414"><span>Modules</span><code id="fg_v"></code></label>
         <label class="sw"><input type="color" id="eye" value="#141414"><span>Eyes</span><code id="eye_v"></code></label>
@@ -198,7 +218,7 @@
     </div>
 
     <div class="group">
-      <h3>Size</h3>
+      <h2>Size</h2>
       <label class="rng"><span>Image</span><input type="range" id="size" min="128" max="4096" step="16" value="1024"><span class="num"><input type="number" id="size_n" min="64" max="8192" step="1" value="1024"><i>px</i></span></label>
       <label class="rng"><span>Quiet zone</span><input type="range" id="margin" min="0" max="10" step="1" value="4"><span class="num"><input type="number" id="margin_n" min="0" max="20" step="1" value="4"><i>mod</i></span></label>
       <label class="rng"><span>Physical</span><input type="range" id="mm" min="5" max="100" step="0.5" value="20"><span class="num"><input type="number" id="mm_n" min="3" max="300" step="0.1" value="20"><i>mm</i></span></label>
@@ -206,7 +226,7 @@
     </div>
 
     <div class="group">
-      <h3>Error correction</h3>
+      <h2>Error correction</h2>
       <div class="seg" id="ecc">
         <button type="button" data-v="L">L <small>7%</small></button>
         <button type="button" data-v="M" class="on">M <small>15%</small></button>

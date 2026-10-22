@@ -5,6 +5,7 @@ from typing import Annotated, Literal
 
 import segno
 from fastapi import FastAPI, HTTPException, Query, Response
+from fastapi.openapi.docs import get_swagger_ui_html
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -32,13 +33,26 @@ The interactive generator with styling and KiCad export is at [qr.c2coder.eu](ht
 """
 
 app = FastAPI(
-    title='QR Code API',
+    title='C2Coder QR Code API',
     description=DESCRIPTION,
     version='1.0',
-    docs_url='/api/docs',
+    docs_url=None,
     redoc_url='/api/redoc',
     openapi_url='/api/openapi.json',
 )
+DOCS_META = (
+    '<meta name="description" content="Free QR code API by C2Coder. Get SVG or PNG QR codes, Wi-Fi QR and QR Platba '
+    'payments from a plain GET request. No key, no sign-up.">'
+    '<link rel="canonical" href="https://qr.c2coder.eu/api/docs">'
+)
+
+
+@app.get('/api/docs', include_in_schema=False)
+def docs():
+    page = get_swagger_ui_html(openapi_url=app.openapi_url, title='C2Coder QR Code API - free SVG and PNG QR codes')
+    return Response(page.body.replace(b'</head>', DOCS_META.encode() + b'</head>', 1), media_type='text/html')
+
+
 app.add_middleware(CORSMiddleware, allow_origins=['*'], allow_methods=['GET', 'POST'], allow_headers=['*'])
 
 HEX = r'^#?([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$'

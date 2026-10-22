@@ -98,10 +98,10 @@ button, input, select, textarea { font: inherit; color: inherit; }
 fieldset { border: 0; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px 14px; }
 .full { grid-column: 1 / -1; }
 .f { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
-.f > span, h3, .rng > span {
+.f > span, h2, .rng > span {
   font: 500 11px var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--mute);
 }
-.f small, h3 small { text-transform: none; letter-spacing: 0; opacity: .7; }
+.f small, h2 small { text-transform: none; letter-spacing: 0; opacity: .7; }
 input:not([type]), input[type=email], input[type=tel], input[type=date], select, textarea {
   width: 100%; background: var(--field); border: 1px solid var(--line); border-radius: 9px;
   padding: 9px 11px; outline: none; transition: border-color .15s, box-shadow .15s;
@@ -179,7 +179,7 @@ input:focus, select:focus, textarea:focus { border-color: var(--ink); box-shadow
 /* style panel */
 .group + .group { margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--line2); }
 .group.two { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-h3 { margin: 0 0 10px; }
+h2 { margin: 0 0 10px; }
 .picks { display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: 8px; }
 .picks.sm { grid-template-columns: repeat(auto-fill, minmax(42px, 1fr)); gap: 6px; }
 .picks button {

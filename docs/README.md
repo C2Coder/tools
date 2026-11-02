@@ -18,7 +18,7 @@ Text/URL, Wi-Fi (`WIFI:`), contact (vCard 3.0), e-mail (`mailto:`), SMS (`SMSTO:
 Pure numeric / alphanumeric payloads use the denser QR modes automatically.
 
 ## Caption
-Optional text above or below the code, the color of the modules. Roboto Medium (OFL, `api/fonts/`), 3 modules high, shrinks to fit the width of the code. Change it with `python3 tools/build_caption_font.py font.ttf`: it copies the font to `api/fonts/caption.ttf` and writes `web/caption-font.json` (Latin + Latin Extended-A outlines). The site and API SVG draw from that table, API PNG uses the TTF through Pillow. Both reach the live API by Syncthing, no deploy needed. Not in the KiCad export: letters have holes.
+Optional text above or below the code, the color of the modules. Outfit SemiBold (OFL, `api/fonts/caption.ttf`), 3 modules high, shrinks to fit the width of the code. Change it with `python3 tools/build_caption_font.py font.ttf`: it copies the font to `api/fonts/caption.ttf` and writes `web/caption-font.json` (Latin + Latin Extended-A outlines). The site and API SVG draw from that table, API PNG uses the TTF through Pillow. Both reach the live API by Syncthing, no deploy needed. Not in the KiCad export: letters have holes.
 
 ## Geometry
 All shapes are built as one path per color, directly in output units, with every contour clockwise and no holes (finder rings are two hole-free halves). The same path data is used for the preview, PNG/JPG (canvas `Path2D`, pixel-snapped to whole pixels per module) and SVG.

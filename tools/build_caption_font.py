@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
-"""Build web/caption-font.json (glyph outlines for captions) from api/fonts/Roboto-Medium.ttf.
+"""Change the caption font: python3 tools/build_caption_font.py path/to/font.ttf
 
-The site and the SVG output of the API both use this table. Run after changing the font.
+Copies the font to api/fonts/caption.ttf and writes its outlines to web/caption-font.json, used by
+the site and the API SVG output. The API picks both up on its own, no deploy needed.
 Needs fonttools: pip install fonttools
 """
 import json
+import shutil
+import sys
 from pathlib import Path
 
 from fontTools.pens.basePen import BasePen
@@ -40,7 +43,8 @@ class Pen(BasePen):
         self.d.append('Z')
 
 
-font = TTFont(ROOT / 'api/fonts/Roboto-Medium.ttf')
+shutil.copyfile(sys.argv[1], ROOT / 'api/fonts/caption.ttf')
+font = TTFont(sys.argv[1])
 glyphs, cmap = font.getGlyphSet(), font.getBestCmap()
 table = {}
 for code in CHARS:

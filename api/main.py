@@ -19,8 +19,8 @@ MAX_PX = 3000      # largest allowed image side in pixels
 MAX_DATA = 2000    # characters of raw data
 
 ROOT = Path(__file__).resolve().parent
-CAPTION_TTF = ROOT / 'fonts/Roboto-Medium.ttf'
-CAPTION = json.loads((ROOT.parent / 'web/caption-font.json').read_text())   # same glyph table as the site
+CAPTION_TTF = ROOT / 'fonts/caption.ttf'
+CAPTION_JSON = ROOT.parent / 'web/caption-font.json'   # same glyph table as the site
 CAPTION_SIZE = 3   # caption text height in modules, shrinks to fit long text
 
 DESCRIPTION = """
@@ -80,6 +80,7 @@ class Render(BaseModel):
                     description='Module color as hex, `rrggbb` or `rgb`. The leading `#` is optional (it must be URL-encoded as `%23` in a query).')
     bg: str = Field('#ffffff', pattern=r'^(#?([0-9a-fA-F]{3}|[0-9a-fA-F]{6})|transparent)$',
                     examples=['ffffff', 'transparent'], description='Background color as hex, or `transparent`.')
+    style: Literal['square', 'rounded'] = Field('square', description='Module and eye shape.')
     caption: str = Field('', max_length=100, examples=['Claude - Jan - 90Kč'],
                          description='Text printed next to the code, Latin characters only. Shrinks to fit the width of the code.')
     caption_pos: Literal['top', 'bottom'] = Field('bottom', description='Where the caption goes.')
@@ -93,47 +94,151 @@ def hexcolor(c):
     return '#' + c.lower()
 
 
+_font = {}
+
+
+def caption_font():
+    """Glyph table, reloaded when the file changes so a font swap needs no restart."""
+    mtime = CAPTION_JSON.stat().st_mtime
+    if _font.get('mtime') != mtime:
+        _font.update(json.loads(CAPTION_JSON.read_text()), mtime=mtime)
+    return _font
+
+
 def caption_layout(text, n, border, pos):
     """Layout in modules, same as captionLayout in web/app.js."""
-    bad = sorted({c for c in text if c not in CAPTION['glyphs']})
+    font = caption_font()
+    bad = sorted({c for c in text if c not in font['glyphs']})
     if bad:
         raise HTTPException(422, f'Caption has unsupported characters: {"".join(bad)}')
-    em = sum(CAPTION['glyphs'][c][0] for c in text) / CAPTION['em']
+    em = sum(font['glyphs'][c][0] for c in text) / font['em']
     size = min(CAPTION_SIZE, n / em)
     t = n + 2 * border
     box, gap = size * 1.4, max(border, 1)
     band = box + gap
     mid = gap + box / 2 if pos == 'top' else t + box / 2
-    return dict(size=size, band=band, x=(t - em * size) / 2, y=mid + size * CAPTION['cap'] / CAPTION['em'] / 2,
+    return dict(size=size, band=band, x=(t - em * size) / 2, y=mid + size * font['cap'] / font['em'] / 2,
                 shift=band if pos == 'top' else 0)
 
 
 def caption_path(text, x, y, size):
     """SVG path of the text with its baseline starting at x, y, in modules."""
-    k = size / CAPTION['em']
+    font = caption_font()
+    k = size / font['em']
     out = []
     for c in text:
-        adv, d = CAPTION['glyphs'][c]
+        adv, d = font['glyphs'][c]
         out.append(re.sub(r'(-?\d+) (-?\d+)', lambda m: f'{x + int(m[1]) * k:.3f} {y + int(m[2]) * k:.3f}', d))
         x += adv * k
     return ''.join(out)
 
 
-def caption_svg(qr, r, text, c):
+# Rounded style, same shapes as `rounded` modules and eyes on the site.
+EYE_R, EYE_INNER_R, EYE_CENTER_R = 2, 1, .9
+
+
+def rounded_cells(qr):
+    """Dark modules outside the eyes as (x, y, (tl, tr, br, bl)), a corner is round when both neighbours are light."""
+    m = qr.matrix
+    n = len(m)
+    eye = lambda x, y: (x < 8 and y < 8) or (x >= n - 8 and y < 8) or (x < 8 and y >= n - 8)
+    on = lambda x, y: 0 <= x < n and 0 <= y < n and m[y][x] and not eye(x, y)
+    for y in range(n):
+        for x in range(n):
+            if on(x, y):
+                l, r, t, b = not on(x - 1, y), not on(x + 1, y), not on(x, y - 1), not on(x, y + 1)
+                yield x, y, (l and t, r and t, r and b, l and b)
+
+
+def eyes(qr):
+    n = len(qr.matrix)
+    return (0, 0), (n - 7, 0), (0, n - 7)
+
+
+def rrect_path(x, y, w, h, corners, rad):
+    tl, tr, br, bl = (rad if c else 0 for c in corners)
+    arc = lambda r, ex, ey: f'A{r} {r} 0 0 1 {ex} {ey}' if r else ''
+    return (f'M{x + tl} {y}H{x + w - tr}{arc(tr, x + w, y + tr)}V{y + h - br}{arc(br, x + w - br, y + h)}'
+            f'H{x + bl}{arc(bl, x, y + h - bl)}V{y + tl}{arc(tl, x + tl, y)}Z')
+
+
+def rounded_svg(qr, r):
+    b = r.border
+    d = [rrect_path(x + b, y + b, 1, 1, corners, .5) for x, y, corners in rounded_cells(qr)]
+    for x, y in eyes(qr):
+        all4 = (True,) * 4
+        d += [rrect_path(x + b, y + b, 7, 7, all4, EYE_R), rrect_path(x + b + 1, y + b + 1, 5, 5, all4, EYE_INNER_R),
+              rrect_path(x + b + 2, y + b + 2, 3, 3, all4, EYE_CENTER_R)]
+    return f'<path fill="{hexcolor(r.fg)}" fill-rule="evenodd" d="{"".join(d)}"/>'
+
+
+def tile(d, n, corners):
+    """One module of n px: clear the round corners, then the circle puts their curve back."""
+    d.rectangle((0, 0, n, n), fill=255)
+    for on, (x, y) in zip(corners, ((0, 0), (n // 2, 0), (n // 2, n // 2), (0, n // 2))):
+        if on:
+            d.rectangle((x, y, x + n // 2, y + n // 2), fill=0)
+    d.ellipse((0, 0, n - 1, n - 1), fill=255)
+
+
+def smooth(size, draw):
+    """Antialiased L image: draw(canvas, ss) paints at 4x, then it is scaled down."""
+    ss = 4
+    im = Image.new('L', (size * ss, size * ss), 0)
+    draw(ImageDraw.Draw(im), ss)
+    return im.reduce(ss)
+
+
+def rounded_png(qr, r, light):
+    s = r.scale
+    px = qr.symbol_size(border=r.border)[0] * s
+    off = r.border * s
+    mask = Image.new('L', (px, px), 0)
+
+    def eye(d, ss):
+        u = s * ss
+        rr = lambda a, rad, fill: d.rounded_rectangle((a * u, a * u, (7 - a) * u - 1, (7 - a) * u - 1), radius=rad * u, fill=fill)
+        rr(0, EYE_R, 255)
+        rr(1, EYE_INNER_R, 0)
+        rr(2, EYE_CENTER_R, 255)
+
+    tiles = {}
+    for x, y, corners in rounded_cells(qr):
+        if corners not in tiles:
+            tiles[corners] = smooth(s, lambda d, ss: tile(d, s * ss, corners))
+        mask.paste(tiles[corners], (off + x * s, off + y * s))
+    eye_mask = smooth(7 * s, eye)
+    for x, y in eyes(qr):
+        mask.paste(eye_mask, (off + x * s, off + y * s))
+    img = Image.new('RGBA', (px, px), ImageColor.getrgb(light) if light else (0, 0, 0, 0))
+    img.paste(ImageColor.getrgb(hexcolor(r.fg)), mask=mask)
+    return img
+
+
+def svg_image(qr, r, text, c):
     t = qr.symbol_size(border=r.border)[0]
-    h, fg = t + c['band'], hexcolor(r.fg)
-    code = re.search(r'<path[^>]*/>', qr.svg_inline(border=r.border, dark=fg, light=None, scale=1, omitsize=True))[0]
+    band = c['band'] if c else 0
+    h, fg = t + band, hexcolor(r.fg)
+    code = rounded_svg(qr, r) if r.style == 'rounded' else re.search(
+        r'<path[^>]*/>', qr.svg_inline(border=r.border, dark=fg, light=None, scale=1, omitsize=True))[0]
     rect = '' if r.bg == 'transparent' else f'<rect width="{t}" height="{h:.3f}" fill="{hexcolor(r.bg)}"/>'
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {t} {h:.3f}" width="{t * r.scale}" height="{round(h * r.scale)}">'
-            f'{rect}<g transform="translate(0 {c["shift"]:.3f})">{code}</g>'
-            f'<path fill="{fg}" d="{caption_path(text, c["x"], c["y"], c["size"])}"/></svg>')
+    out = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {t} {h:.3f}" width="{t * r.scale}" height="{round(h * r.scale)}">{rect}'
+           f'<g transform="translate(0 {c["shift"] if c else 0:.3f})">{code}</g>')
+    if c:
+        out += f'<path fill="{fg}" d="{caption_path(text, c["x"], c["y"], c["size"])}"/>'
+    return out + '</svg>'
 
 
-def caption_png(qr, r, text, c):
+def png_image(qr, r, text, c):
     light = None if r.bg == 'transparent' else hexcolor(r.bg)
-    src = io.BytesIO()
-    qr.save(src, kind='png', scale=r.scale, border=r.border, dark=hexcolor(r.fg), light=light)
-    code = Image.open(src).convert('RGBA')
+    if r.style == 'rounded':
+        code = rounded_png(qr, r, light)
+    else:
+        src = io.BytesIO()
+        qr.save(src, kind='png', scale=r.scale, border=r.border, dark=hexcolor(r.fg), light=light)
+        code = Image.open(src).convert('RGBA')
+    if not c:
+        return code
     img = Image.new('RGBA', (code.width, code.width + round(c['band'] * r.scale)), ImageColor.getrgb(light) if light else (0, 0, 0, 0))
     img.paste(code, (0, round(c['shift'] * r.scale)))
     font = ImageFont.truetype(CAPTION_TTF, c['size'] * r.scale)
@@ -156,10 +261,11 @@ def render(text, r, name):
     light = None if r.bg == 'transparent' else hexcolor(r.bg)
     buf = io.BytesIO()
     kw = dict(scale=r.scale, border=r.border, dark=hexcolor(r.fg), light=light)
-    if c and r.format == 'svg':
-        buf.write(caption_svg(qr, r, caption, c).encode())
-    elif c:
-        caption_png(qr, r, caption, c).save(buf, 'png')
+    custom = c or r.style != 'square'
+    if custom and r.format == 'svg':
+        buf.write(svg_image(qr, r, caption, c).encode())
+    elif custom:
+        png_image(qr, r, caption, c).save(buf, 'png')
     elif r.format == 'svg':
         qr.save(buf, kind='svg', xmldecl=False, svgns=True, **kw)
     else:

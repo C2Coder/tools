@@ -176,3 +176,10 @@ def test_caption_svg(pos):
 def test_caption_bad_chars_and_limit():
     assert c.get('/api/qr', params={'data': 'x', 'caption': '日本'}).status_code == 422
     assert c.get('/api/qr', params={'data': 'x', 'caption': 'y' * 101}).status_code == 422
+
+
+@pytest.mark.parametrize('fmt', ['png', 'svg'])
+@pytest.mark.parametrize('caption', ['', 'Kč'])
+def test_rounded(fmt, caption):
+    r = ok('/api/qr', data='hello', style='rounded', format=fmt, caption=caption, bg='transparent')
+    assert r.content[:8] == PNG if fmt == 'png' else b'evenodd' in r.content

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build web/caption-font.json (glyph outlines for captions) from api/fonts/InstrumentSans-SemiBold.ttf.
+"""Build web/caption-font.json (glyph outlines for captions) from api/fonts/Roboto-Medium.ttf.
 
 The site and the SVG output of the API both use this table. Run after changing the font.
 Needs fonttools: pip install fonttools
@@ -40,7 +40,7 @@ class Pen(BasePen):
         self.d.append('Z')
 
 
-font = TTFont(ROOT / 'api/fonts/InstrumentSans-SemiBold.ttf')
+font = TTFont(ROOT / 'api/fonts/Roboto-Medium.ttf')
 glyphs, cmap = font.getGlyphSet(), font.getBestCmap()
 table = {}
 for code in CHARS:

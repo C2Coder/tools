@@ -180,7 +180,7 @@
       <button type="button" class="btn primary" data-dl="png">PNG</button>
       <button type="button" class="btn" data-dl="jpg">JPG</button>
       <button type="button" class="btn" data-dl="svg">SVG</button>
-      <button type="button" class="btn kicad" data-dl="kicad" title="Single-color SVG in millimeters, no background, no holes, no transforms - for File → Import → Graphics">KiCad</button>
+      <button type="button" class="btn kicad" data-dl="kicad" title="Single-color SVG in millimeters, no background, no holes, no transforms, no caption - for File → Import → Graphics">KiCad</button>
       <button type="button" class="btn ghost" id="copy" title="Copy PNG to clipboard">Copy</button>
     </div>
   </section>
@@ -215,6 +215,16 @@
       </div>
       <div class="presets" id="presets"></div>
       <div class="warn" id="contrast" hidden></div>
+    </div>
+
+    <div class="group">
+      <h2>Caption</h2>
+      <label class="f"><input id="caption" maxlength="100" placeholder="Text next to the code"></label>
+      <div class="seg full" id="cappos">
+        <button type="button" data-v="top">Top</button>
+        <button type="button" data-v="bottom" class="on">Bottom</button>
+      </div>
+      <div class="warn" id="cap_warn" hidden></div>
     </div>
 
     <div class="group">

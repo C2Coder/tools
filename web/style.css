@@ -178,6 +178,7 @@ input:focus, select:focus, textarea:focus { border-color: var(--ink); box-shadow
 
 /* style panel */
 .group + .group { margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--line2); }
+#cappos { margin-top: 10px; }
 .group.two { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
 h2 { margin: 0 0 10px; }
 .picks { display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: 8px; }

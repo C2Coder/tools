@@ -156,3 +156,23 @@ def test_sepa():
     assert c.get('/api/qr/sepa', params={'account': 'CZ6508000000192000145399'}).status_code == 422
     r = c.post('/api/qr/sepa', json={'account': 'CZ6508000000192000145399', 'name': 'Jan', 'format': 'png'})
     assert r.content.startswith(PNG)
+
+
+def test_caption_png_grows_image():
+    plain = ok('/api/qr', data='hello', format='png').content
+    capt = ok('/api/qr', data='hello', format='png', caption='Claude - Štěpán - 90Kč').content
+    assert capt[:8] == PNG
+    w0, h0 = int.from_bytes(plain[16:20]), int.from_bytes(plain[20:24])
+    w1, h1 = int.from_bytes(capt[16:20]), int.from_bytes(capt[20:24])
+    assert w0 == h0 == w1 and h1 > h0
+
+
+@pytest.mark.parametrize('pos', ['top', 'bottom'])
+def test_caption_svg(pos):
+    r = ok('/api/qr', data='hello', caption='Kč', caption_pos=pos)
+    assert b'viewBox' in r.content and r.content.count(b'<path') == 2
+
+
+def test_caption_bad_chars_and_limit():
+    assert c.get('/api/qr', params={'data': 'x', 'caption': '日本'}).status_code == 422
+    assert c.get('/api/qr', params={'data': 'x', 'caption': 'y' * 101}).status_code == 422

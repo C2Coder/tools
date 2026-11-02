@@ -17,6 +17,9 @@ Text/URL, Wi-Fi (`WIFI:`), contact (vCard 3.0), e-mail (`mailto:`), SMS (`SMSTO:
 
 Pure numeric / alphanumeric payloads use the denser QR modes automatically.
 
+## Caption
+Optional text above or below the code, the color of the modules. Kanit Medium (OFL, `api/fonts/`), 3 modules high, shrinks to fit the width of the code. `tools/build_caption_font.py` turns the font into `web/caption-font.json` (Latin + Latin Extended-A outlines). The site and API SVG draw from that table, API PNG uses the TTF through Pillow. Not in the KiCad export: letters have holes.
+
 ## Geometry
 All shapes are built as one path per color, directly in output units, with every contour clockwise and no holes (finder rings are two hole-free halves). The same path data is used for the preview, PNG/JPG (canvas `Path2D`, pixel-snapped to whole pixels per module) and SVG.
 
@@ -28,7 +31,7 @@ Free public API at https://qr.c2coder.eu/api, docs at `/api/docs` (Swagger), `/a
 - `/api/qr?data=...` - raw text
 - `/api/qr/wifi`, `contact`, `email`, `sms`, `tel`, `geo`, `qr-platba`, `sepa` - same payloads as the web form (`api/payloads.py` is a port of `web/app.js`, keep them in sync)
 - `/api/health`
-- Options on all: `format` svg|png, `scale` (1-40, default 10), `border` (0-20, default 4), `ecc` L|M|Q|H, `fg`, `bg` (hex or `transparent`), `download`
+- Options on all: `format` svg|png, `scale` (1-40, default 10), `border` (0-20, default 4), `ecc` L|M|Q|H, `fg`, `bg` (hex or `transparent`), `caption` (max 100 characters), `caption_pos` top|bottom, `download`
 - Invalid input gives 422 with a message in `detail`
 
 Limits: 2000 characters of data, image max 3000 px, images cached 1 day. nginx rate limit is 5 req/s per IP with burst 30 and 20 connections per IP (429 beyond that), request body max 16k. CORS is open.

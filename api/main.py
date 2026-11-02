@@ -1,9 +1,13 @@
 """Free QR code API - https://qr.c2coder.eu/api/docs"""
 import io
+import json
+import re
 from datetime import date
+from pathlib import Path
 from typing import Annotated, Literal
 
 import segno
+from PIL import Image, ImageColor, ImageDraw, ImageFont
 from fastapi import FastAPI, HTTPException, Query, Response
 from fastapi.openapi.docs import get_swagger_ui_html
 from fastapi.middleware.cors import CORSMiddleware
@@ -13,6 +17,11 @@ import payloads
 
 MAX_PX = 3000      # largest allowed image side in pixels
 MAX_DATA = 2000    # characters of raw data
+
+ROOT = Path(__file__).resolve().parent
+CAPTION_TTF = ROOT / 'fonts/Kanit-Medium.ttf'
+CAPTION = json.loads((ROOT.parent / 'web/caption-font.json').read_text())   # same glyph table as the site
+CAPTION_SIZE = 3   # caption text height in modules, shrinks to fit long text
 
 DESCRIPTION = """
 Free, open QR code generator API. No key, no sign-up, no JSON needed - every endpoint is a plain
@@ -71,6 +80,9 @@ class Render(BaseModel):
                     description='Module color as hex, `rrggbb` or `rgb`. The leading `#` is optional (it must be URL-encoded as `%23` in a query).')
     bg: str = Field('#ffffff', pattern=r'^(#?([0-9a-fA-F]{3}|[0-9a-fA-F]{6})|transparent)$',
                     examples=['ffffff', 'transparent'], description='Background color as hex, or `transparent`.')
+    caption: str = Field('', max_length=100, examples=['Claude - Jan - 90Kč'],
+                         description='Text printed next to the code, Latin characters only. Shrinks to fit the width of the code.')
+    caption_pos: Literal['top', 'bottom'] = Field('bottom', description='Where the caption goes.')
     download: bool = Field(False, description='Send `Content-Disposition: attachment` so browsers save the file instead of showing it.')
 
 
@@ -81,6 +93,54 @@ def hexcolor(c):
     return '#' + c.lower()
 
 
+def caption_layout(text, n, border, pos):
+    """Layout in modules, same as captionLayout in web/app.js."""
+    bad = sorted({c for c in text if c not in CAPTION['glyphs']})
+    if bad:
+        raise HTTPException(422, f'Caption has unsupported characters: {"".join(bad)}')
+    em = sum(CAPTION['glyphs'][c][0] for c in text) / CAPTION['em']
+    size = min(CAPTION_SIZE, n / em)
+    t = n + 2 * border
+    box, gap = size * 1.4, max(border, 1)
+    band = box + gap
+    mid = gap + box / 2 if pos == 'top' else t + box / 2
+    return dict(size=size, band=band, x=(t - em * size) / 2, y=mid + size * CAPTION['cap'] / CAPTION['em'] / 2,
+                shift=band if pos == 'top' else 0)
+
+
+def caption_path(text, x, y, size):
+    """SVG path of the text with its baseline starting at x, y, in modules."""
+    k = size / CAPTION['em']
+    out = []
+    for c in text:
+        adv, d = CAPTION['glyphs'][c]
+        out.append(re.sub(r'(-?\d+) (-?\d+)', lambda m: f'{x + int(m[1]) * k:.3f} {y + int(m[2]) * k:.3f}', d))
+        x += adv * k
+    return ''.join(out)
+
+
+def caption_svg(qr, r, text, c):
+    t = qr.symbol_size(border=r.border)[0]
+    h, fg = t + c['band'], hexcolor(r.fg)
+    code = re.search(r'<path[^>]*/>', qr.svg_inline(border=r.border, dark=fg, light=None, scale=1, omitsize=True))[0]
+    rect = '' if r.bg == 'transparent' else f'<rect width="{t}" height="{h:.3f}" fill="{hexcolor(r.bg)}"/>'
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {t} {h:.3f}" width="{t * r.scale}" height="{round(h * r.scale)}">'
+            f'{rect}<g transform="translate(0 {c["shift"]:.3f})">{code}</g>'
+            f'<path fill="{fg}" d="{caption_path(text, c["x"], c["y"], c["size"])}"/></svg>')
+
+
+def caption_png(qr, r, text, c):
+    light = None if r.bg == 'transparent' else hexcolor(r.bg)
+    src = io.BytesIO()
+    qr.save(src, kind='png', scale=r.scale, border=r.border, dark=hexcolor(r.fg), light=light)
+    code = Image.open(src).convert('RGBA')
+    img = Image.new('RGBA', (code.width, code.width + round(c['band'] * r.scale)), ImageColor.getrgb(light) if light else (0, 0, 0, 0))
+    img.paste(code, (0, round(c['shift'] * r.scale)))
+    font = ImageFont.truetype(CAPTION_TTF, c['size'] * r.scale)
+    ImageDraw.Draw(img).text((c['x'] * r.scale, c['y'] * r.scale), text, font=font, fill=hexcolor(r.fg), anchor='ls')
+    return img
+
+
 def render(text, r, name):
     if not text:
         raise HTTPException(422, 'Nothing to encode')
@@ -89,17 +149,22 @@ def render(text, r, name):
     except segno.DataOverflowError:
         raise HTTPException(422, 'Too much data for a QR code - shorten it or lower ecc')
     px = (qr.symbol_size(border=r.border)[0]) * r.scale
-    if px > MAX_PX:
+    caption = r.caption.strip()
+    c = caption_layout(caption, qr.symbol_size(border=0)[0], r.border, r.caption_pos) if caption else None
+    if px + (c['band'] * r.scale if c else 0) > MAX_PX:
         raise HTTPException(422, f'Image would be {px}px wide, the limit is {MAX_PX}px - lower scale or border')
     light = None if r.bg == 'transparent' else hexcolor(r.bg)
     buf = io.BytesIO()
     kw = dict(scale=r.scale, border=r.border, dark=hexcolor(r.fg), light=light)
-    if r.format == 'svg':
+    if c and r.format == 'svg':
+        buf.write(caption_svg(qr, r, caption, c).encode())
+    elif c:
+        caption_png(qr, r, caption, c).save(buf, 'png')
+    elif r.format == 'svg':
         qr.save(buf, kind='svg', xmldecl=False, svgns=True, **kw)
-        media = 'image/svg+xml'
     else:
         qr.save(buf, kind='png', **kw)
-        media = 'image/png'
+    media = 'image/svg+xml' if r.format == 'svg' else 'image/png'
     headers = {'Cache-Control': 'public, max-age=86400'}
     if r.download:
         headers['Content-Disposition'] = f'attachment; filename="qr-{name}.{r.format}"'

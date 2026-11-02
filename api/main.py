@@ -19,7 +19,7 @@ MAX_PX = 3000      # largest allowed image side in pixels
 MAX_DATA = 2000    # characters of raw data
 
 ROOT = Path(__file__).resolve().parent
-CAPTION_TTF = ROOT / 'fonts/Kanit-Medium.ttf'
+CAPTION_TTF = ROOT / 'fonts/InstrumentSans-SemiBold.ttf'
 CAPTION = json.loads((ROOT.parent / 'web/caption-font.json').read_text())   # same glyph table as the site
 CAPTION_SIZE = 3   # caption text height in modules, shrinks to fit long text
 

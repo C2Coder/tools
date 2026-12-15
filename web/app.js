@@ -1,6 +1,15 @@
 'use strict';
 qrcode.stringToBytes = qrcode.stringToBytesFuncs['UTF-8'];
 
+// runtime strings: "js.*" keys rendered by build.py into <script id="i18n">
+const I18N = (() => { try { return JSON.parse(document.getElementById('i18n').textContent); } catch { return {}; } })();
+function t(key, vars) {
+  let s = I18N['js.' + key];
+  if (s === undefined) { console.warn('missing string', key); return key; }
+  if (vars) s = s.replace(/\{(\w+)\}/g, (m, k) => (k in vars ? vars[k] : m));
+  return s;
+}
+
 const $ = id => document.getElementById(id);
 const val = id => $(id).value.trim();
 const S = { type: 'text', paystd: 'spd', ecc: 'M', dots: 'square', eyeo: 'square', eyei: 'square', cappos: 'bottom' };
@@ -25,16 +34,16 @@ const czMod11 = s => [...s.padStart(10, '0')].reduce((a, d, i) => a + d * [6, 3,
 // Czech account (prefix-number/bank) or any IBAN -> { iban, err }
 function parseAccount(raw) {
   const s = raw.replace(/\s+/g, '').toUpperCase();
-  if (!s) return { err: 'Enter an account number' };
+  if (!s) return { err: t('err.acc_empty') };
   if (/^[A-Z]{2}\d{2}[A-Z0-9]{10,30}$/.test(s))
-    return ibanOk(s) ? { iban: s } : { iban: s, err: 'IBAN checksum does not match' };
+    return ibanOk(s) ? { iban: s } : { iban: s, err: t('err.iban') };
   const m = s.match(/^(?:(\d{1,6})-)?(\d{2,10})\/(\d{4})$/);
-  if (!m) return { err: 'Use 123456789/0600, 19-123456789/0100 or an IBAN' };
+  if (!m) return { err: t('err.acc_format') };
   const [, pre = '', num, bank] = m;
   const bban = bank + pre.padStart(6, '0') + num.padStart(10, '0');
   const check = String(98 - mod97(ibanDigits(bban + 'CZ00'))).padStart(2, '0');
   const iban = 'CZ' + check + bban;
-  if ((pre && !czMod11(pre)) || !czMod11(num)) return { iban, err: 'Account number fails the mod-11 check' };
+  if ((pre && !czMod11(pre)) || !czMod11(num)) return { iban, err: t('err.mod11') };
   return { iban };
 }
 const groupIban = s => s.replace(/(.{4})/g, '$1 ').trim();
@@ -43,7 +52,7 @@ function parseAmount() {
   const s = val('pay_am').replace(/\s/g, '').replace(',', '.');
   if (!s) return { am: null };
   const n = Number(s);
-  if (!isFinite(n) || n <= 0 || n > 9999999.99) return { err: 'Amount must be between 0.01 and 9 999 999.99' };
+  if (!isFinite(n) || n <= 0 || n > 9999999.99) return { err: t('err.amount') };
   return { am: n.toFixed(2) };
 }
 
@@ -59,7 +68,7 @@ function payPayload() {
 
   if (S.paystd === 'epc') {
     const name = val('pay_rn');
-    if (!name) throw new Error('SEPA payments need a recipient name');
+    if (!name) throw new Error(t('err.sepa_name'));
     const lines = ['BCD', '002', '1', 'SCT', val('pay_bic').toUpperCase(), name.slice(0, 70), acc.iban,
       am ? 'EUR' + am : '', '', '', val('pay_msg').slice(0, 140)];
     while (lines[lines.length - 1] === '') lines.pop();
@@ -84,7 +93,7 @@ function payload() {
   switch (S.type) {
     case 'text': return $('text').value;
     case 'wifi': {
-      if (!val('wifi_ssid')) throw new Error('Enter the network name');
+      if (!val('wifi_ssid')) throw new Error(t('err.ssid'));
       const sec = $('wifi_sec').value;
       return `WIFI:T:${sec};S:${escWifi(val('wifi_ssid'))};` +
         (sec !== 'nopass' ? `P:${escWifi($('wifi_pass').value)};` : '') +
@@ -97,7 +106,7 @@ function payload() {
         if (val(id)) out.push(`${key}:${escVcard(val(id))}`);
       if (val('vc_adr')) out.push(`ADR:;;${escVcard(val('vc_adr'))};;;;`);
       out.push('END:VCARD');
-      if (!f && !l && out.length < 6) throw new Error('Fill in at least a name');
+      if (!f && !l && out.length < 6) throw new Error(t('err.name'));
       return out.join('\n');
     }
     case 'email': {
@@ -108,11 +117,11 @@ function payload() {
     }
     case 'sms': return `SMSTO:${val('sms_to').replace(/\s/g, '')}:${$('sms_body').value}`;
     case 'tel':
-      if (!val('tel_no')) throw new Error('Enter a phone number');
+      if (!val('tel_no')) throw new Error(t('err.phone'));
       return 'tel:' + val('tel_no').replace(/[\s()-]/g, '');
     case 'geo': {
       const la = parseFloat(val('geo_lat').replace(',', '.')), lo = parseFloat(val('geo_lon').replace(',', '.'));
-      if (!(Math.abs(la) <= 90 && Math.abs(lo) <= 180)) throw new Error('Enter latitude and longitude');
+      if (!(Math.abs(la) <= 90 && Math.abs(lo) <= 180)) throw new Error(t('err.geo'));
       return `geo:${la},${lo}`;
     }
     case 'pay': return payPayload();
@@ -264,7 +273,7 @@ function matrix(text, ecc) {
   const mode = /^\d+$/.test(text) ? 'Numeric' : /^[0-9A-Z $%*+\-./:]+$/.test(text) ? 'Alphanumeric' : 'Byte';
   const qr = qrcode(0, ecc);
   qr.addData(text, mode);
-  try { qr.make(); } catch { throw new Error('Too much data for a QR code - shorten it or lower error correction'); }
+  try { qr.make(); } catch { throw new Error(t('err.too_much')); }
   const n = qr.getModuleCount();
   return { n, dark: (x, y) => qr.isDark(y, x), version: (n - 17) / 4, mode };
 }
@@ -337,7 +346,7 @@ function render() {
   let text;
   try {
     text = payload();
-    if (!text) throw new Error('Nothing to encode yet');
+    if (!text) throw new Error(t('err.empty'));
     last = { m: matrix(text, S.ecc), text };
     $('err').hidden = true;
   } catch (e) {
@@ -348,31 +357,31 @@ function render() {
   save();
   if (!last) { $('stage').innerHTML = ''; return; }
 
-  const { m } = last, t = m.n + 2 * o.margin, px = rasterPx(m, o), pitch = o.mm / t;
+  const { m } = last, tm = m.n + 2 * o.margin, px = rasterPx(m, o), pitch = o.mm / tm;
   const capH = captionLayout(m, o).band;
-  $('stage').style.aspectRatio = `${t} / ${t + capH}`;
+  $('stage').style.aspectRatio = `${tm} / ${tm + capH}`;
   $('stage').innerHTML = svgStd(m, o, false);
   $('stage').classList.toggle('transp', o.transp);
-  $('dimx').textContent = `${px} px · ${t} mod`;
-  $('dimy').textContent = capH ? `${Math.round(px * (t + capH) / t)} px` : `${o.mm} mm`;
-  $('meta').innerHTML = [['ver', m.version], ['ecc', S.ecc], ['mode', m.mode.toLowerCase()],
-    ['size', `${m.n}×${m.n}`], ['bytes', new TextEncoder().encode(last.text).length], ['pitch', pitch.toFixed(3) + ' mm']]
+  $('dimx').textContent = `${px} px · ${tm} mod`;
+  $('dimy').textContent = capH ? `${Math.round(px * (tm + capH) / tm)} px` : `${o.mm} mm`;
+  $('meta').innerHTML = [[t('meta.ver'), m.version], [t('meta.ecc'), S.ecc], [t('meta.mode'), t('mode.' + m.mode.toLowerCase())],
+    [t('meta.size'), `${m.n}×${m.n}`], [t('meta.bytes'), new TextEncoder().encode(last.text).length], [t('meta.pitch'), pitch.toFixed(3) + ' mm']]
     .map(([k, v]) => `<span>${k} <b>${v}</b></span>`).join('');
 
   const bad = [...new Set(o.caption)].filter(c => FONT && !FONT.glyphs[c]).join('');
   $('cap_warn').hidden = !bad;
-  $('cap_warn').textContent = `Left out of the caption, the font does not have: ${bad}`;
+  $('cap_warn').textContent = t('warn.caption', { chars: bad });
 
   const mw = $('mmwarn');
   mw.hidden = pitch >= .4;
-  mw.textContent = `Module pitch ${pitch.toFixed(2)} mm - for silkscreen keep it ≥ 0.4 mm (fab minimum line is ~0.15 mm). Increase physical size or shorten the data.`;
+  mw.textContent = t('warn.pitch', { p: pitch.toFixed(2) });
 
   const bg = o.transp ? '#ffffff' : o.bg, lf = lum(o.fg), lb = lum(bg);
   const ratio = (Math.max(lf, lb) + .05) / (Math.min(lf, lb) + .05);
   const cw = $('contrast');
   cw.hidden = ratio >= 3 && lf < lb;
-  cw.textContent = lf >= lb ? 'Light modules on a dark background - some scanners cannot read inverted codes.'
-    : `Low contrast (${ratio.toFixed(1)}:1) - the code may not scan reliably.`;
+  cw.textContent = lf >= lb ? t('warn.inverted')
+    : t('warn.contrast', { r: ratio.toFixed(1) });
 }
 
 /* ---------------- UI ---------------- */
@@ -393,14 +402,15 @@ document.querySelectorAll('[data-dl]').forEach(b => b.onclick = async () => {
   if (k === 'kicad') download(new Blob([svgKicad(last.m, o)], { type: 'image/svg+xml' }), fname('kicad.svg').replace('.kicad.svg', '-kicad.svg'));
 });
 
+const copyLabel = $('copy').textContent;
 $('copy').onclick = async () => {
   if (!last) return;
   const b = $('copy');
   try {
     await navigator.clipboard.write([new ClipboardItem({ 'image/png': raster(last.m, opts(), 'image/png') })]);
-    b.textContent = 'Copied'; b.classList.add('done');
-  } catch { b.textContent = 'Failed'; }
-  setTimeout(() => { b.textContent = 'Copy'; b.classList.remove('done'); }, 1400);
+    b.textContent = t('copied'); b.classList.add('done');
+  } catch { b.textContent = t('failed'); }
+  setTimeout(() => { b.textContent = copyLabel; b.classList.remove('done'); }, 1400);
 };
 
 function segmented(el, key, after) {
@@ -426,7 +436,7 @@ function icon(build, vb) {
   return `<svg viewBox="${vb}"><path fill="currentColor" d="${p.d}"/></svg>`;
 }
 function picks(id, items, draw, vb) {
-  $(id).innerHTML = items.map(k => `<button type="button" data-v="${k}" title="${k}">${icon(p => draw(p, k), vb)}</button>`).join('');
+  $(id).innerHTML = items.map(k => `<button type="button" data-v="${k}" title="${t('shape.' + k)}">${icon(p => draw(p, k), vb)}</button>`).join('');
 }
 picks('dots', Object.keys(DOTS), (p, k) => DOTS[k](p, 4, (x, y) => x >= 0 && y >= 0 && x < 4 && y < 4 && SAMPLE[y][x]), '-.2 -.2 4.4 4.4');
 picks('eyeo', Object.keys(EYE_O), (p, k) => { ring(p, 0, 0, 7, EYE_O[k](0)); rrect(p, 2, 2, 3, 3, [0, 0, 0, 0]); }, '-.3 -.3 7.6 7.6');
@@ -435,7 +445,7 @@ picks('eyei', Object.keys(EYE_I), (p, k) => k === 'diamond' ? diamond(p, 0, 0, 3
 const PRESETS = [['#141414', '#ffffff'], ['#0b2545', '#f2efe6'], ['#ff5a1f', '#ffffff'], ['#1d5c3a', '#eaf4ea'],
   ['#5b2a86', '#f5effb'], ['#b3123a', '#fff4f0'], ['#00576b', '#e6f6f8'], ['#3a3a3a', '#f4e04d']];
 $('presets').innerHTML = PRESETS.map(([f, b]) =>
-  `<button type="button" data-f="${f}" data-b="${b}" title="${f} on ${b}"></button>`).join('');
+  `<button type="button" data-f="${f}" data-b="${b}" title="${f} / ${b}"></button>`).join('');
 $('presets').querySelectorAll('button').forEach(b => {
   // set through CSSOM - inline style attributes are blocked by the CSP
   b.style.background = `linear-gradient(135deg, ${b.dataset.f} 50%, ${b.dataset.b} 50%)`;
@@ -460,6 +470,11 @@ $('theme').onclick = () => {
   try { localStorage.setItem('qr-theme', t); } catch {}
 };
 
+// remember the chosen language so "/" sends you back to it
+document.querySelectorAll('.lang a').forEach(a => a.addEventListener('click', () => {
+  document.cookie = 'lang=' + a.hreflang + '; path=/; max-age=31536000; samesite=lax';
+}));
+
 segmented($('types'), 'type');
 segmented($('paystd'), 'paystd');
 segmented($('ecc'), 'ecc');
@@ -473,8 +488,176 @@ $('geo_paste').addEventListener('input', () => {
   if (m) { $('geo_lat').value = m[1]; $('geo_lon').value = m[2]; }
 });
 $('eye').addEventListener('input', () => { $('eyelink').checked = false; });
+$('f').addEventListener('submit', e => e.preventDefault());
 $('f').addEventListener('input', render);
 $('f').addEventListener('change', render);
+
+/* ---------------- load from an existing QR (payment tab) ----------------
+ * Everything stays on the device: BarcodeDetector when the browser has it, jsQR (lazy loaded) otherwise.
+ */
+
+const MAX_SIDE = 1600;
+let jsQRp = null, detector;
+
+function loadJsQR() {
+  if (window.jsQR) return Promise.resolve();
+  return jsQRp ??= new Promise((ok, no) => {
+    const s = document.createElement('script');
+    s.src = '/jsqr.js?v=' + (document.querySelector('script[src*="app.js"]').src.split('?v=')[1] || '');
+    s.onload = ok; s.onerror = () => { jsQRp = null; no(new Error('jsQR')); };
+    document.head.appendChild(s);
+  });
+}
+
+// canvas -> string or null
+async function decodeCanvas(c) {
+  if (detector === undefined) {
+    try { detector = 'BarcodeDetector' in window ? new BarcodeDetector({ formats: ['qr_code'] }) : null; } catch { detector = null; }
+  }
+  if (detector) {
+    try {
+      const r = await detector.detect(c);
+      if (r.length) return r[0].rawValue;
+    } catch { /* fall back to jsQR */ }
+  }
+  await loadJsQR();
+  const img = c.getContext('2d').getImageData(0, 0, c.width, c.height);
+  const r = jsQR(img.data, img.width, img.height, { inversionAttempts: 'attemptBoth' });
+  return r ? r.data : null;
+}
+
+function drawTo(src, w, h, scale) {
+  const c = document.createElement('canvas');
+  c.width = Math.max(1, Math.round(w * scale)); c.height = Math.max(1, Math.round(h * scale));
+  const ctx = c.getContext('2d', { willReadFrequently: true });
+  ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height);
+  ctx.drawImage(src, 0, 0, c.width, c.height);
+  return c;
+}
+
+async function decodeImage(blob) {
+  const bmp = await createImageBitmap(blob);
+  try {
+    const big = Math.max(bmp.width, bmp.height);
+    const scale = Math.min(1, MAX_SIDE / big);
+    let text = await decodeCanvas(drawTo(bmp, bmp.width, bmp.height, scale));
+    if (text === null && scale < 1 && big <= 8000) text = await decodeCanvas(drawTo(bmp, bmp.width, bmp.height, 1));
+    return text;
+  } finally { bmp.close?.(); }
+}
+
+// SPD / EPC text -> { std, fields } or null
+function parsePayment(text) {
+  const lines = text.split(/\r?\n/);
+  if (lines[0].trim() === 'BCD' && /^00[12]$/.test((lines[1] || '').trim())) {
+    const am = (lines[7] || '').trim().match(/^EUR(\d+(?:\.\d+)?)$/);
+    return { std: 'epc', fields: {
+      pay_bic: (lines[4] || '').trim(), pay_rn: (lines[5] || '').trim(),
+      pay_acc: groupIban((lines[6] || '').replace(/\s/g, '').toUpperCase()),
+      pay_am: am ? am[1] : '', pay_msg: (lines[10] || '').trim() || (lines[9] || '').trim(),
+    } };
+  }
+  if (!/^SPD\*\d+\.\d+\*/.test(text.trim())) return null;
+  const kv = {};
+  for (const part of text.trim().split('*').slice(2)) {
+    const i = part.indexOf(':');
+    if (i > 0) kv[part.slice(0, i).toUpperCase()] = part.slice(i + 1);
+  }
+  const dec = v => { try { return decodeURIComponent(v ?? ''); } catch { return v ?? ''; } };
+  const [iban, bic = ''] = (kv.ACC || '').toUpperCase().split('+');
+  const dt = (kv.DT || '').match(/^(\d{4})(\d{2})(\d{2})$/);
+  return { std: 'spd', fields: {
+    pay_acc: czAccount(iban), pay_bic: bic, pay_am: kv.AM || '', pay_cc: kv.CC || 'CZK',
+    pay_vs: kv['X-VS'] || '', pay_ks: kv['X-KS'] || '', pay_ss: kv['X-SS'] || '',
+    pay_dt: dt ? `${dt[1]}-${dt[2]}-${dt[3]}` : '', pay_msg: dec(kv.MSG), pay_rn: dec(kv.RN),
+  } };
+}
+
+// CZ IBAN -> prefix-number/bank (inverse of parseAccount), any other IBAN stays an IBAN
+function czAccount(iban) {
+  const m = iban.match(/^CZ\d{2}(\d{4})(\d{6})(\d{10})$/);
+  if (!m) return groupIban(iban);
+  const pre = m[2].replace(/^0+/, ''), num = m[3].replace(/^0+/, '').padStart(2, '0');
+  return (pre ? pre + '-' : '') + num + '/' + m[1];
+}
+
+function loadMsg(kind, text) {
+  $('load_err').hidden = kind !== 'err';
+  $('load_ok').hidden = kind !== 'ok';
+  (kind === 'err' ? $('load_err') : $('load_ok')).textContent = text;
+}
+
+function applyDecoded(text) {
+  if (text === null) return loadMsg('err', t('load.none'));
+  const p = parsePayment(text);
+  if (!p) return loadMsg('err', t('load.not_payment', { text: text.length > 160 ? text.slice(0, 160) + '…' : text }));
+  for (const id of ['pay_acc', 'pay_am', 'pay_vs', 'pay_ks', 'pay_ss', 'pay_dt', 'pay_rn', 'pay_bic', 'pay_msg']) $(id).value = '';
+  const cc = p.fields.pay_cc;
+  if (cc && ![...$('pay_cc').options].some(o => o.value === cc)) $('pay_cc').add(new Option(cc, cc));
+  for (const [id, v] of Object.entries(p.fields)) if (v !== undefined) $(id).value = v;
+  S.type = 'pay'; S.paystd = p.std;
+  sync(); render();
+  loadMsg('ok', t(p.std === 'epc' ? 'load.ok_epc' : 'load.ok_spd'));
+}
+
+async function loadBlob(blob) {
+  loadMsg('ok', t('load.reading'));
+  try { applyDecoded(await decodeImage(blob)); }
+  catch { loadMsg('err', t('load.bad_image')); }
+}
+
+$('load_img').onclick = () => $('load_file').click();
+$('load_file').onchange = () => {
+  const f = $('load_file').files[0];
+  $('load_file').value = '';
+  if (f) loadBlob(f);
+};
+document.addEventListener('paste', e => {
+  if (S.type !== 'pay') return;
+  const f = [...(e.clipboardData?.files || [])].find(x => x.type.startsWith('image/'));
+  if (f) { e.preventDefault(); loadBlob(f); }
+});
+
+// camera
+let stream = null, timer = null;
+function camClose() {
+  clearInterval(timer); timer = null;
+  stream?.getTracks().forEach(tr => tr.stop());
+  stream = null;
+  $('cam_video').srcObject = null;
+  $('cam').hidden = true;
+}
+$('cam_cancel').onclick = camClose;
+$('cam').addEventListener('click', e => { if (e.target === $('cam')) camClose(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('cam').hidden) camClose(); });
+
+$('load_cam').onclick = async () => {
+  loadMsg('', '');
+  if (!navigator.mediaDevices?.getUserMedia) return loadMsg('err', t('cam.unsupported'));
+  $('cam_msg').textContent = t('cam.starting');
+  $('cam').hidden = false;
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false });
+  } catch (e) {
+    camClose();
+    return loadMsg('err', t(e.name === 'NotFoundError' || e.name === 'OverconstrainedError' ? 'cam.none' : 'cam.denied'));
+  }
+  if ($('cam').hidden) { stream.getTracks().forEach(tr => tr.stop()); stream = null; return; } // cancelled meanwhile
+  const v = $('cam_video');
+  v.srcObject = stream;
+  try { await v.play(); } catch { /* autoplay quirks, frames still arrive */ }
+  $('cam_msg').textContent = t('cam.point');
+  let busy = false;
+  timer = setInterval(async () => {
+    if (busy || !v.videoWidth) return;
+    busy = true;
+    try {
+      const text = await decodeCanvas(drawTo(v, v.videoWidth, v.videoHeight, Math.min(1, 960 / v.videoWidth)));
+      if (text !== null && stream) { camClose(); applyDecoded(text); }
+    } catch { /* keep scanning */ }
+    busy = false;
+  }, 125);
+};
 
 /* ---------------- persistence ---------------- */
 
@@ -501,4 +684,4 @@ function load() {
 load();
 sync();
 render();
-fetch('caption-font.json').then(r => r.json()).then(f => { FONT = f; render(); });
+fetch('/caption-font.json').then(r => r.json()).then(f => { FONT = f; render(); });

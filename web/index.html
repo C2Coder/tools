@@ -1,169 +1,140 @@
 <!doctype html>
-<html lang="en">
+<html lang="{{lang}}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>C2Coder QR Code Generator - Free SVG, Wi-Fi, QR Platba, API</title>
-<meta name="description" content="Free QR code generator by C2Coder: Wi-Fi QR, QR Platba, SEPA, vCard, text and URL. Export SVG, PNG, JPG or KiCad. Runs in your browser, with a free API.">
+<title>{{meta.title}}</title>
+<meta name="description" content="{{meta.description}}">
 <meta name="robots" content="index, follow">
-<link rel="canonical" href="https://qr.c2coder.eu/">
+<link rel="canonical" href="{{url}}">
+<link rel="alternate" hreflang="cs" href="{{url_cs}}">
+<link rel="alternate" hreflang="en" href="{{url_en}}">
+<link rel="alternate" hreflang="x-default" href="{{url_en}}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="C2Coder QR">
-<meta property="og:title" content="C2Coder QR Code Generator - Free SVG, Wi-Fi, QR Platba, API">
-<meta property="og:description" content="Free QR code generator by C2Coder: Wi-Fi QR, QR Platba, SEPA, vCard, text and URL. Export SVG, PNG, JPG or KiCad. Runs in your browser, with a free API.">
-<meta property="og:url" content="https://qr.c2coder.eu/">
+<meta property="og:locale" content="{{og_locale}}">
+<meta property="og:title" content="{{meta.title}}">
+<meta property="og:description" content="{{meta.description}}">
+<meta property="og:url" content="{{url}}">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="C2Coder QR Code Generator - Free SVG, Wi-Fi, QR Platba, API">
-<meta name="twitter:description" content="Free QR code generator by C2Coder: Wi-Fi QR, QR Platba, SEPA, vCard, text and URL. Export SVG, PNG, JPG or KiCad. Runs in your browser, with a free API.">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "WebApplication",
-      "@id": "https://qr.c2coder.eu/#app",
-      "name": "C2Coder QR Code Generator",
-      "alternateName": "QR Code Generator",
-      "url": "https://qr.c2coder.eu/",
-      "description": "Free QR code generator that runs in your browser. Text, Wi-Fi, vCard, QR Platba, SEPA and more, exported as SVG, PNG, JPG or KiCad graphics.",
-      "applicationCategory": "UtilitiesApplication",
-      "operatingSystem": "Any",
-      "browserRequirements": "Requires JavaScript",
-      "inLanguage": "en",
-      "isAccessibleForFree": true,
-      "creator": { "@type": "Person", "name": "C2Coder", "url": "https://c2coder.eu/" },
-      "isPartOf": { "@type": "WebSite", "name": "C2Coder", "url": "https://c2coder.eu/" },
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
-      "featureList": [
-        "Text and URL QR codes",
-        "Wi-Fi QR codes",
-        "vCard contact QR codes",
-        "E-mail, SMS, phone and location QR codes",
-        "QR Platba (Czech payment) QR codes",
-        "SEPA (EPC) payment QR codes",
-        "Custom module shapes, eyes and colors",
-        "Export to SVG, PNG and JPG",
-        "KiCad graphics export in millimeters",
-        "Free QR code API"
-      ]
-    },
-    {
-      "@type": "WebAPI",
-      "name": "C2Coder QR Code API",
-      "url": "https://qr.c2coder.eu/api/docs",
-      "documentation": "https://qr.c2coder.eu/api/docs",
-      "description": "Free QR code API that returns SVG or PNG from a plain GET request. No key or sign-up.",
-      "provider": { "@id": "https://qr.c2coder.eu/#app" }
-    }
-  ]
-}
-</script>
+<meta name="twitter:title" content="{{meta.title}}">
+<meta name="twitter:description" content="{{meta.description}}">
+<script type="application/ld+json">{{jsonld}}</script>
 <meta name="theme-color" content="#f3f0e8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#121211" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
-<script src="theme.js"></script>
-<script src="analytics.js" defer></script>
+<link rel="stylesheet" href="/style.css?v={{v}}">
+<script src="/theme.js?v={{v}}"></script>
+<script src="/analytics.js?v={{v}}" defer></script>
 </head>
 <body>
 <header class="bar">
-  <a class="mark" href="/"><span class="mark-sq"></span><span>qr<span class="dim">.c2coder.eu</span></span></a>
+  <a class="mark" href="/{{lang}}/"><span class="mark-sq"></span><span>qr<span class="dim">.c2coder.eu</span></span></a>
   <div class="tools">
   <a class="lnk" href="/api/docs">API</a>
+  <a class="lnk" href="https://tools.c2coder.eu/{{lang}}/">{{h.tools}}</a>
   <a class="lnk" href="https://c2coder.eu">C2Coder</a>
-  <button type="button" class="lnk" id="cookies">Cookies</button>
-  <button type="button" class="theme" id="theme" title="Toggle light / dark">
+  <button type="button" class="lnk" id="cookies">{{h.cookies}}</button>
+  <span class="lang"><a class="lnk{{on_cs}}" href="{{path_cs}}" hreflang="cs" lang="cs">CZ</a>/<a class="lnk{{on_en}}" href="{{path_en}}" hreflang="en" lang="en">EN</a></span>
+  <button type="button" class="theme" id="theme" title="{{h.theme}}">
     <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></svg>
     <svg class="moon" viewBox="0 0 24 24"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>
   </button>
   </div>
 </header>
-<h1 class="sr-only">Free QR Code Generator by C2Coder</h1>
+<h1 class="sr-only">{{h1}}</h1>
 
-<form id="f" class="layout" autocomplete="off" onsubmit="return false">
+<form id="f" class="layout" autocomplete="off">
 
   <!-- CONTENT -->
   <section class="panel content">
     <div class="tabs" id="types" role="tablist">
-      <button type="button" data-type="text" class="on">Text / URL</button>
+      <button type="button" data-type="text" class="on">{{t.text}}</button>
       <button type="button" data-type="wifi">Wi-Fi</button>
-      <button type="button" data-type="contact">Contact</button>
-      <button type="button" data-type="email">E-mail</button>
+      <button type="button" data-type="contact">{{t.contact}}</button>
+      <button type="button" data-type="email">{{t.email}}</button>
       <button type="button" data-type="sms">SMS</button>
-      <button type="button" data-type="tel">Phone</button>
-      <button type="button" data-type="geo">Location</button>
-      <button type="button" data-type="pay">Payment</button>
+      <button type="button" data-type="tel">{{t.tel}}</button>
+      <button type="button" data-type="geo">{{t.geo}}</button>
+      <button type="button" data-type="pay">{{t.pay}}</button>
     </div>
 
     <fieldset data-for="text">
-      <label class="f full"><span>Text or link</span>
+      <label class="f full"><span>{{f.text}}</span>
         <textarea id="text" rows="4" spellcheck="false">https://c2coder.eu</textarea></label>
     </fieldset>
 
     <fieldset data-for="wifi" hidden>
-      <label class="f"><span>Network name (SSID)</span><input id="wifi_ssid"></label>
-      <label class="f"><span>Password</span><input id="wifi_pass"></label>
-      <label class="f"><span>Security</span>
-        <select id="wifi_sec"><option value="WPA">WPA / WPA2 / WPA3</option><option value="WEP">WEP</option><option value="nopass">None</option></select></label>
-      <label class="chk"><input type="checkbox" id="wifi_hidden"><span>Hidden network</span></label>
+      <label class="f"><span>{{f.ssid}}</span><input id="wifi_ssid"></label>
+      <label class="f"><span>{{f.pass}}</span><input id="wifi_pass"></label>
+      <label class="f"><span>{{f.sec}}</span>
+        <select id="wifi_sec"><option value="WPA">WPA / WPA2 / WPA3</option><option value="WEP">WEP</option><option value="nopass">{{f.none}}</option></select></label>
+      <label class="chk"><input type="checkbox" id="wifi_hidden"><span>{{f.hidden}}</span></label>
     </fieldset>
 
     <fieldset data-for="contact" hidden>
-      <label class="f"><span>First name</span><input id="vc_first"></label>
-      <label class="f"><span>Last name</span><input id="vc_last"></label>
-      <label class="f"><span>Phone</span><input id="vc_tel" type="tel"></label>
-      <label class="f"><span>E-mail</span><input id="vc_email" type="email"></label>
-      <label class="f"><span>Company</span><input id="vc_org"></label>
-      <label class="f"><span>Job title</span><input id="vc_title"></label>
-      <label class="f"><span>Website</span><input id="vc_url"></label>
-      <label class="f"><span>Address</span><input id="vc_adr" placeholder="Street, City, ZIP, Country"></label>
+      <label class="f"><span>{{f.first}}</span><input id="vc_first"></label>
+      <label class="f"><span>{{f.last}}</span><input id="vc_last"></label>
+      <label class="f"><span>{{f.phone}}</span><input id="vc_tel" type="tel"></label>
+      <label class="f"><span>{{f.email}}</span><input id="vc_email" type="email"></label>
+      <label class="f"><span>{{f.org}}</span><input id="vc_org"></label>
+      <label class="f"><span>{{f.job}}</span><input id="vc_title"></label>
+      <label class="f"><span>{{f.web}}</span><input id="vc_url"></label>
+      <label class="f"><span>{{f.adr}}</span><input id="vc_adr" placeholder="{{f.adr_ph}}"></label>
     </fieldset>
 
     <fieldset data-for="email" hidden>
-      <label class="f"><span>To</span><input id="em_to" type="email"></label>
-      <label class="f"><span>Subject</span><input id="em_sub"></label>
-      <label class="f full"><span>Message</span><textarea id="em_body" rows="3"></textarea></label>
+      <label class="f"><span>{{f.to}}</span><input id="em_to" type="email"></label>
+      <label class="f"><span>{{f.subject}}</span><input id="em_sub"></label>
+      <label class="f full"><span>{{f.message}}</span><textarea id="em_body" rows="3"></textarea></label>
     </fieldset>
 
     <fieldset data-for="sms" hidden>
-      <label class="f"><span>Phone number</span><input id="sms_to" type="tel" placeholder="+420 …"></label>
-      <label class="f full"><span>Message</span><textarea id="sms_body" rows="3"></textarea></label>
+      <label class="f"><span>{{f.phone_no}}</span><input id="sms_to" type="tel" placeholder="+420 …"></label>
+      <label class="f full"><span>{{f.message}}</span><textarea id="sms_body" rows="3"></textarea></label>
     </fieldset>
 
     <fieldset data-for="tel" hidden>
-      <label class="f"><span>Phone number</span><input id="tel_no" type="tel" placeholder="+420 …"></label>
+      <label class="f"><span>{{f.phone_no}}</span><input id="tel_no" type="tel" placeholder="+420 …"></label>
     </fieldset>
 
     <fieldset data-for="geo" hidden>
-      <label class="f"><span>Latitude</span><input id="geo_lat" inputmode="decimal" placeholder="50.0874"></label>
-      <label class="f"><span>Longitude</span><input id="geo_lon" inputmode="decimal" placeholder="14.4213"></label>
-      <label class="f full"><span>Or paste coordinates / Google Maps link</span><input id="geo_paste" placeholder="50.0874, 14.4213"></label>
+      <label class="f"><span>{{f.lat}}</span><input id="geo_lat" inputmode="decimal" placeholder="50.0874"></label>
+      <label class="f"><span>{{f.lon}}</span><input id="geo_lon" inputmode="decimal" placeholder="14.4213"></label>
+      <label class="f full"><span>{{f.geo_paste}}</span><input id="geo_paste" placeholder="50.0874, 14.4213"></label>
     </fieldset>
 
     <fieldset data-for="pay" hidden>
+      <div class="full loadrow">
+        <button type="button" class="btn" id="load_cam">{{load.cam}}</button>
+        <button type="button" class="btn" id="load_img">{{load.img}}</button>
+        <span class="hint">{{load.paste}}</span>
+      </div>
+      <div class="err full" id="load_err" hidden></div>
+      <em class="hint ok full" id="load_ok" hidden></em>
       <div class="seg full" id="paystd">
         <button type="button" data-v="spd" class="on">QR Platba <small>CZ</small></button>
         <button type="button" data-v="epc">SEPA <small>EU</small></button>
       </div>
-      <label class="f full"><span>Account</span>
-        <input id="pay_acc" spellcheck="false" placeholder="123456789/0600 or CZ65 0800 …">
+      <label class="f full"><span>{{p.acc}}</span>
+        <input id="pay_acc" spellcheck="false" placeholder="{{p.acc_ph}}">
         <em class="hint" id="pay_acc_hint"></em></label>
-      <label class="f"><span>Amount</span><input id="pay_am" inputmode="decimal" placeholder="0.00"></label>
-      <label class="f spd"><span>Currency</span>
+      <label class="f"><span>{{p.am}}</span><input id="pay_am" inputmode="decimal" placeholder="0.00"></label>
+      <label class="f spd"><span>{{p.cc}}</span>
         <select id="pay_cc"><option>CZK</option><option>EUR</option><option>USD</option><option>GBP</option><option>PLN</option></select></label>
-      <label class="f spd"><span>Variable symbol</span><input id="pay_vs" inputmode="numeric" maxlength="10"></label>
-      <label class="f spd"><span>Constant symbol</span><input id="pay_ks" inputmode="numeric" maxlength="10"></label>
-      <label class="f spd"><span>Specific symbol</span><input id="pay_ss" inputmode="numeric" maxlength="10"></label>
-      <label class="f spd"><span>Due date</span><input id="pay_dt" type="date"></label>
-      <label class="f"><span>Recipient name</span><input id="pay_rn" maxlength="70"></label>
-      <label class="f epc" hidden><span>BIC <small>optional</small></span><input id="pay_bic" spellcheck="false" maxlength="11"></label>
-      <label class="f full"><span>Message for recipient</span><input id="pay_msg" maxlength="140"></label>
+      <label class="f spd"><span>{{p.vs}}</span><input id="pay_vs" inputmode="numeric" maxlength="10"></label>
+      <label class="f spd"><span>{{p.ks}}</span><input id="pay_ks" inputmode="numeric" maxlength="10"></label>
+      <label class="f spd"><span>{{p.ss}}</span><input id="pay_ss" inputmode="numeric" maxlength="10"></label>
+      <label class="f spd"><span>{{p.dt}}</span><input id="pay_dt" type="date"></label>
+      <label class="f"><span>{{p.rn}}</span><input id="pay_rn" maxlength="70"></label>
+      <label class="f epc" hidden><span>{{p.bic}}</span><input id="pay_bic" spellcheck="false" maxlength="11"></label>
+      <label class="f full"><span>{{p.msg}}</span><input id="pay_msg" maxlength="140"></label>
     </fieldset>
 
-    <div class="payload"><span>payload</span><code id="payload"></code></div>
+    <div class="payload"><span>{{payload}}</span><code id="payload"></code></div>
   </section>
 
   <!-- PREVIEW -->
@@ -180,63 +151,63 @@
       <button type="button" class="btn primary" data-dl="png">PNG</button>
       <button type="button" class="btn" data-dl="jpg">JPG</button>
       <button type="button" class="btn" data-dl="svg">SVG</button>
-      <button type="button" class="btn kicad" data-dl="kicad" title="Single-color SVG in millimeters, no background, no holes, no transforms, no caption - for File → Import → Graphics">KiCad</button>
-      <button type="button" class="btn ghost" id="copy" title="Copy PNG to clipboard">Copy</button>
+      <button type="button" class="btn kicad" data-dl="kicad" title="{{kicad_title}}">KiCad</button>
+      <button type="button" class="btn ghost" id="copy" title="{{copy_title}}">{{copy}}</button>
     </div>
   </section>
 
   <!-- STYLE -->
   <section class="panel style">
     <div class="group">
-      <h2>Modules</h2>
+      <h2>{{s.modules}}</h2>
       <div class="picks" id="dots" data-name="dots"></div>
     </div>
     <div class="group two">
       <div>
-        <h2>Eye frame</h2>
+        <h2>{{s.eyeo}}</h2>
         <div class="picks sm" id="eyeo" data-name="eyeo"></div>
       </div>
       <div>
-        <h2>Eye center</h2>
+        <h2>{{s.eyei}}</h2>
         <div class="picks sm" id="eyei" data-name="eyei"></div>
       </div>
     </div>
 
     <div class="group">
-      <h2>Color</h2>
+      <h2>{{s.color}}</h2>
       <div class="colors">
-        <label class="sw"><input type="color" id="fg" value="#141414"><span>Modules</span><code id="fg_v"></code></label>
-        <label class="sw"><input type="color" id="eye" value="#141414"><span>Eyes</span><code id="eye_v"></code></label>
-        <label class="sw"><input type="color" id="bg" value="#ffffff"><span>Background</span><code id="bg_v"></code></label>
+        <label class="sw"><input type="color" id="fg" value="#141414"><span>{{s.c_mod}}</span><code id="fg_v"></code></label>
+        <label class="sw"><input type="color" id="eye" value="#141414"><span>{{s.c_eye}}</span><code id="eye_v"></code></label>
+        <label class="sw"><input type="color" id="bg" value="#ffffff"><span>{{s.c_bg}}</span><code id="bg_v"></code></label>
       </div>
       <div class="row">
-        <label class="chk"><input type="checkbox" id="eyelink" checked><span>Eyes match modules</span></label>
-        <label class="chk"><input type="checkbox" id="transp"><span>Transparent background</span></label>
+        <label class="chk"><input type="checkbox" id="eyelink" checked><span>{{s.eyelink}}</span></label>
+        <label class="chk"><input type="checkbox" id="transp"><span>{{s.transp}}</span></label>
       </div>
       <div class="presets" id="presets"></div>
       <div class="warn" id="contrast" hidden></div>
     </div>
 
     <div class="group">
-      <h2>Caption</h2>
-      <label class="f"><input id="caption" maxlength="100" placeholder="Text next to the code"></label>
+      <h2>{{s.caption}}</h2>
+      <label class="f"><input id="caption" maxlength="100" placeholder="{{s.caption_ph}}"></label>
       <div class="seg full" id="cappos">
-        <button type="button" data-v="top">Top</button>
-        <button type="button" data-v="bottom" class="on">Bottom</button>
+        <button type="button" data-v="top">{{s.top}}</button>
+        <button type="button" data-v="bottom" class="on">{{s.bottom}}</button>
       </div>
       <div class="warn" id="cap_warn" hidden></div>
     </div>
 
     <div class="group">
-      <h2>Size</h2>
-      <label class="rng"><span>Image</span><input type="range" id="size" min="128" max="4096" step="16" value="1024"><span class="num"><input type="number" id="size_n" min="64" max="8192" step="1" value="1024"><i>px</i></span></label>
-      <label class="rng"><span>Quiet zone</span><input type="range" id="margin" min="0" max="10" step="1" value="4"><span class="num"><input type="number" id="margin_n" min="0" max="20" step="1" value="4"><i>mod</i></span></label>
-      <label class="rng"><span>Physical</span><input type="range" id="mm" min="5" max="100" step="0.5" value="20"><span class="num"><input type="number" id="mm_n" min="3" max="300" step="0.1" value="20"><i>mm</i></span></label>
+      <h2>{{s.size}}</h2>
+      <label class="rng"><span>{{s.image}}</span><input type="range" id="size" min="128" max="4096" step="16" value="1024"><span class="num"><input type="number" id="size_n" min="64" max="8192" step="1" value="1024"><i>px</i></span></label>
+      <label class="rng"><span>{{s.quiet}}</span><input type="range" id="margin" min="0" max="10" step="1" value="4"><span class="num"><input type="number" id="margin_n" min="0" max="20" step="1" value="4"><i>mod</i></span></label>
+      <label class="rng"><span>{{s.physical}}</span><input type="range" id="mm" min="5" max="100" step="0.5" value="20"><span class="num"><input type="number" id="mm_n" min="3" max="300" step="0.1" value="20"><i>mm</i></span></label>
       <div class="warn" id="mmwarn" hidden></div>
     </div>
 
     <div class="group">
-      <h2>Error correction</h2>
+      <h2>{{s.ecc}}</h2>
       <div class="seg" id="ecc">
         <button type="button" data-v="L">L <small>7%</small></button>
         <button type="button" data-v="M" class="on">M <small>15%</small></button>
@@ -247,13 +218,23 @@
   </section>
 </form>
 
-<div class="consent" id="consent" hidden>
-  <span>Analytics cookies help me see how the site is used.</span>
-  <button type="button" class="btn" id="consent_no">Decline</button>
-  <button type="button" class="btn primary" id="consent_yes">Accept</button>
+<input type="file" id="load_file" accept="image/*" hidden>
+<div class="modal" id="cam" role="dialog" aria-modal="true" aria-label="{{cam.title}}" hidden>
+  <div class="panel">
+    <video id="cam_video" playsinline muted></video>
+    <p class="hint" id="cam_msg"></p>
+    <button type="button" class="btn" id="cam_cancel">{{cam.cancel}}</button>
+  </div>
 </div>
 
-<script src="qrcode.js"></script>
-<script src="app.js"></script>
+<div class="consent" id="consent" hidden>
+  <span>{{consent}}</span>
+  <button type="button" class="btn" id="consent_no">{{decline}}</button>
+  <button type="button" class="btn primary" id="consent_yes">{{accept}}</button>
+</div>
+
+<script type="application/json" id="i18n">{{i18n}}</script>
+<script src="/qrcode.js?v={{v}}"></script>
+<script src="/app.js?v={{v}}"></script>
 </body>
 </html>

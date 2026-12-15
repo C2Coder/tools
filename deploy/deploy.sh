@@ -10,7 +10,7 @@ DOMAIN=qr.c2coder.eu
 
 [[ $EUID -eq 0 ]] || { echo "Run this with sudo." >&2; exit 1; }
 [[ -f $APP_DIR/api/main.py ]] || { echo "$APP_DIR/api not synced yet." >&2; exit 1; }
-[[ -f $APP_DIR/web/index.html ]] || { echo "$APP_DIR/web not synced yet." >&2; exit 1; }
+[[ -f $APP_DIR/dist/en/index.html ]] || { echo "$APP_DIR/dist not synced yet (run build.py on the laptop)." >&2; exit 1; }
 
 if [[ ! -d /etc/letsencrypt/live/$DOMAIN ]]; then
   echo "==> temporary HTTP site for the certbot challenge"

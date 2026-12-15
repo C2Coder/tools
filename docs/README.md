@@ -2,13 +2,17 @@
 
 Static QR code generator at https://qr.c2coder.eu. QR codes are generated in the browser. Optional GA4 analytics (`web/analytics.js`, G-W311NH7NRF) load only after the visitor accepts the consent bar.
 
-- `web/` - the site (`index.html`, `style.css`, `app.js`, vendored `qrcode.js` = qrcode-generator 1.4.4, MIT)
+- `web/` - the site source: `index.html` (template with `{{key}}` placeholders), `strings.json` (cs + en), `style.css`, `app.js`, vendored `qrcode.js` = qrcode-generator 1.4.4 (MIT) and `jsqr.js` = jsQR 1.4.0 (Apache-2.0, license header kept, loaded only when decoding an image)
+- `build.py` - renders `web/` into `dist/` (`/cs/`, `/en/`, assets in the root, `sitemap.xml`, fallback `index.html` with meta refresh to `/en/`)
 - `api/` - the HTTP API (FastAPI + segno), see below
 - `deploy/` - nginx config, `qr-api.service` and `sudo bash deploy/deploy.sh` for hetzner (cert, venv, service, nginx site)
 
-Updates reach hetzner via Syncthing; nginx serves `web/` directly, no restart needed. API changes need `sudo bash deploy/deploy.sh` again (idempotent: updates the venv, restarts the service, reloads nginx).
+Updates reach hetzner via Syncthing; run `python3 build.py` after changing `web/`; nginx serves `dist/` (root of the site, `/` redirected by language, `/cs/` and `/en/` are the pages), no restart needed. API changes need `sudo bash deploy/deploy.sh` again (idempotent: updates the venv, restarts the service, reloads nginx).
 
-Local test: `cd web && python3 -m http.server 8765`
+Local test: `python3 build.py && cd dist && python3 -m http.server 8765`
+
+## Languages
+Czech and English, separate URLs. Every visible string is a key in `web/strings.json` (same keys in both languages, the build fails on missing/extra keys or unknown placeholders). Keys starting with `js.` go to `app.js` through `<script type="application/json" id="i18n">` and `t()`. The CZ/EN switch sets the cookie `lang` for the nginx redirect of `/`. `build.py --check` only validates.
 
 ## Content types
 Text/URL, Wi-Fi (`WIFI:`), contact (vCard 3.0), e-mail (`mailto:`), SMS (`SMSTO:`), phone (`tel:`), location (`geo:`), payment:
@@ -16,6 +20,9 @@ Text/URL, Wi-Fi (`WIFI:`), contact (vCard 3.0), e-mail (`mailto:`), SMS (`SMSTO:
 - SEPA (EPC `BCD` v002) - EUR only, recipient name required.
 
 Pure numeric / alphanumeric payloads use the denser QR modes automatically.
+
+## Load from existing QR
+Payment tab: scan with the camera, load an image or paste one (Ctrl+V). Decoded on the device with `BarcodeDetector` when available, else jsQR. Reads `SPD*1.0*...` (CZ IBAN converted back to `prefix-number/bank`) and EPC `BCD` v001/v002, fills the matching form. Other content shows an error with the text. Camera needs https and no CSP change (`MediaStream` as `srcObject` is not governed by `media-src`); a `Permissions-Policy` must not block `camera`.
 
 ## Caption
 Optional text above or below the code, the color of the modules. Outfit SemiBold (OFL, `api/fonts/caption.ttf`), 3 modules high, shrinks to fit the width of the code. Change it with `python3 tools/build_caption_font.py font.ttf`: it copies the font to `api/fonts/caption.ttf` and writes `web/caption-font.json` (Latin + Latin Extended-A outlines). The site and API SVG draw from that table, API PNG uses the TTF through Pillow. Both reach the live API by Syncthing, no deploy needed. Not in the KiCad export: letters have holes.

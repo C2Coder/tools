@@ -259,3 +259,21 @@ input[type=range] { width: 100%; accent-color: var(--accent); }
 }
 .consent span { flex: 1; min-width: 0; line-height: 1.3; }
 .consent .btn { padding: 6px 12px; font-size: 13px; border-radius: 8px; }
+
+/* language switch */
+.lnk.on { color: var(--ink); }
+.lang { display: inline-flex; gap: 6px; font: 500 12px var(--mono); color: var(--line); }
+
+/* load from existing QR */
+.loadrow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
+.loadrow .btn { padding: 8px 14px; }
+.loadrow .hint { min-height: 0; }
+#load_err { margin-top: 0; white-space: pre-wrap; word-break: break-word; }
+.modal { position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; padding: 12px; background: rgba(10,10,10,.6); }
+.modal .panel { width: 100%; max-width: 480px; display: grid; gap: 12px; }
+.modal video { width: 100%; max-height: 60vh; background: #000; border-radius: 10px; object-fit: cover; aspect-ratio: 4 / 3; }
+.modal .hint { margin: 0; }
+@media (max-width: 560px) {
+  .bar { flex-wrap: wrap; gap: 8px; }
+  .tools { flex-wrap: wrap; gap: 6px 12px; }
+}

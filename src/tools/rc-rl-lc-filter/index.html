@@ -1,0 +1,42 @@
+<div class="layout">
+  <div class="stack">
+    <section class="panel">
+      <div class="tabs" id="tab"><button type="button" data-v="rc" class="on">RC</button><button type="button" data-v="rl">RL</button><button type="button" data-v="lc">LC</button></div>
+      <fieldset>
+        <div class="f"><span>{{type}}</span>
+          <div class="seg full" id="type"><button type="button" data-v="lp" class="on">{{lp}}</button><button type="button" data-v="hp">{{hp}}</button></div></div>
+        <div class="f"><span>{{solve}}</span>
+          <div class="seg full" id="solve"><button type="button" data-v="f" class="on">f</button><button type="button" data-v="r">R</button><button type="button" data-v="c">C</button><button type="button" data-v="l" hidden>L</button></div></div>
+        <label class="f" id="l_r"><span>{{res}}</span><span class="num"><input id="r" value="10k" inputmode="decimal"><i>Ω</i></span></label>
+        <label class="f" id="l_c"><span>{{cap}}</span><span class="num"><input id="c" value="100n" inputmode="decimal"><i>F</i></span></label>
+        <label class="f" id="l_l" hidden><span>{{ind}}</span><span class="num"><input id="l" value="1m" inputmode="decimal"><i>H</i></span></label>
+        <label class="f" id="l_f"><span id="t_f">{{fc}}</span><span class="num"><input id="f" value="1k" inputmode="decimal"><i>Hz</i></span></label>
+        <label class="f" id="l_rq" hidden><span>{{rq}}</span><span class="num"><input id="rq" value="" inputmode="decimal"><i>Ω</i></span></label>
+        <label class="f"><span>{{series}}</span>
+          <select id="es"><option>E12</option><option selected>E24</option><option>E96</option></select></label>
+        <div class="f"><span>&nbsp;</span><label class="chk"><input type="checkbox" id="ph">{{phase}}</label></div>
+      </fieldset>
+      <p class="note">{{tip}}</p>
+    </section>
+    <div class="sheet"><svg id="bode" viewBox="0 0 560 300" aria-hidden="true"></svg></div>
+  </div>
+  <section class="panel sticky">
+    <h2>{{result}}</h2>
+    <div class="result">
+      <div class="big" id="r_main">–</div>
+      <div class="hint" id="r_hint"></div>
+    </div>
+    <dl class="rows">
+      <dt id="t_fc"></dt><dd id="o_fc">–</dd>
+      <dt data-g="tau">{{tau}}</dt><dd data-g="tau" id="o_tau">–</dd>
+      <dt data-g="z0">{{z0}}</dt><dd data-g="z0" id="o_z0">–</dd>
+      <dt data-g="q">{{q}}</dt><dd data-g="q" id="o_q">–</dd>
+      <dt data-g="q">{{bw}}</dt><dd data-g="q" id="o_bw">–</dd>
+      <dt data-g="q">{{peak}}</dt><dd data-g="q" id="o_pk">–</dd>
+      <dt data-g="e" id="t_near"></dt><dd data-g="e" id="o_near">–</dd>
+      <dt data-g="e">{{near_fc}}</dt><dd data-g="e" id="o_nfc">–</dd>
+    </dl>
+    <div class="err" id="err" hidden></div>
+    <div class="sheet" style="margin-top:16px"><svg id="diag" viewBox="0 0 320 100" aria-hidden="true"></svg></div>
+  </section>
+</div>

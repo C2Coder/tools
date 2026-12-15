@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{meta.title}}</title>
+<meta name="description" content="{{meta.description}}">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="{{url}}">
+<link rel="alternate" hreflang="cs" href="{{url_cs}}">
+<link rel="alternate" hreflang="en" href="{{url_en}}">
+<link rel="alternate" hreflang="x-default" href="{{url_en}}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="C2Coder Tools">
+<meta property="og:locale" content="{{og_locale}}">
+<meta property="og:title" content="{{meta.title}}">
+<meta property="og:description" content="{{meta.description}}">
+<meta property="og:url" content="{{url}}">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="{{meta.title}}">
+<meta name="twitter:description" content="{{meta.description}}">
+<script type="application/ld+json">{{jsonld}}</script>
+<meta name="theme-color" content="#f3f0e8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121211" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css?v={{v}}">
+<script src="/static/theme.js"></script>
+<script src="/static/analytics.js?v={{v}}" defer></script>
+</head>
+<body>
+<header class="bar">
+  <span class="mark"><span class="mark-sq"></span><span class="crumb"><a href="/{{lang}}/">tools<span class="dim host">.c2coder.eu</span></a>{{crumb}}</span></span>
+  <div class="side">
+    <span class="lang"><a class="lnk{{on_cs}}" href="{{path_cs}}" hreflang="cs" lang="cs">CZ</a>/<a class="lnk{{on_en}}" href="{{path_en}}" hreflang="en" lang="en">EN</a></span>
+    <button type="button" class="theme" id="theme" title="{{c.theme}}">
+      <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></svg>
+      <svg class="moon" viewBox="0 0 24 24"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>
+    </button>
+  </div>
+</header>
+<main>
+<h1 class="sr-only">{{h1}}</h1>
+{{body}}
+</main>
+<footer class="foot">
+  <span>{{c.local}}</span>
+  <a href="https://github.com/c2coder/tools">GitHub</a>
+  <a href="https://qr.c2coder.eu/">{{c.qr}}</a>
+  <a href="https://c2coder.eu/">C2Coder</a>
+  <button type="button" class="lnk" id="cookies">{{c.cookies}}</button>
+</footer>
+<div class="consent" id="consent" hidden>
+  <span>{{c.consent}}</span>
+  <button type="button" class="btn" id="consent_no">{{c.decline}}</button>
+  <button type="button" class="btn primary" id="consent_yes">{{c.accept}}</button>
+</div>
+<script type="application/json" id="i18n">{{i18n}}</script>
+<script src="/static/common.js?v={{v}}"></script>
+{{scripts}}
+</body>
+</html>

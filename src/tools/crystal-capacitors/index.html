@@ -1,0 +1,29 @@
+<div class="layout">
+  <section class="panel">
+    <div class="seg full" id="mode" style="margin-bottom:16px"><button type="button" data-v="eq" class="on">{{mode_eq}}</button><button type="button" data-v="chk">{{mode_chk}}</button></div>
+    <fieldset>
+      <label class="f"><span>{{cl}}</span><span class="num"><input id="cl" value="12.5" inputmode="decimal"><i>pF</i></span><span class="hint">{{cl_hint}}</span></label>
+      <label class="f"><span>{{stray}}</span><span class="num"><input id="cst" value="3" inputmode="decimal"><i>pF</i></span><span class="hint">{{stray_hint}}</span></label>
+      <label class="f"><span>{{series}}</span>
+        <select id="es"><option>E6</option><option selected>E12</option><option>E24</option></select></label>
+      <label class="f" id="f_c1" hidden><span>{{c1}}</span><span class="num"><input id="c1" value="22" inputmode="decimal"><i>pF</i></span></label>
+      <label class="f" id="f_c2" hidden><span>{{c2}}</span><span class="num"><input id="c2" value="22" inputmode="decimal"><i>pF</i></span></label>
+    </fieldset>
+    <p class="note">{{tip}}</p>
+  </section>
+  <section class="panel sticky">
+    <h2>{{result}}</h2>
+    <div class="result">
+      <div class="big" id="r_main">–</div>
+      <div class="hint" id="r_sub"></div>
+    </div>
+    <dl class="rows">
+      <dt id="dt_exact">{{exact}}</dt><dd id="o_exact">–</dd>
+      <dt>{{ser}}</dt><dd id="o_ser">–</dd>
+      <dt id="dt_cl">{{real_cl}}</dt><dd id="o_cl">–</dd>
+      <dt>{{dev}}</dt><dd id="o_dev">–</dd>
+    </dl>
+    <div class="err" id="err" hidden></div>
+    <div class="sheet" style="margin-top:16px"><svg id="diag" viewBox="0 0 320 170" aria-hidden="true"></svg></div>
+  </section>
+</div>

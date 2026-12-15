@@ -1,0 +1,30 @@
+<div class="layout">
+  <div class="stack">
+    <section class="panel">
+      <fieldset>
+        <label class="f"><span>{{value_in}}</span><span class="num"><input id="val" value="4k7" inputmode="decimal" autocomplete="off"><i>Ω</i></span></label>
+        <div class="f"><span>{{count}}</span>
+          <div class="seg full" id="nb"><button type="button" data-v="4" class="on">4</button><button type="button" data-v="5">5</button><button type="button" data-v="6">6</button></div>
+        </div>
+      </fieldset>
+      <div id="msg" hidden></div>
+      <p class="note">{{tip}}</p>
+    </section>
+    <div class="sheet"><svg id="res" viewBox="0 0 320 110" role="img" aria-label="{{alt}}"></svg></div>
+    <section class="panel"><div id="bands"></div></section>
+  </div>
+  <section class="panel sticky">
+    <h2>{{result}}</h2>
+    <div class="result">
+      <div class="big" id="o_val">–</div>
+      <div class="hint" id="o_tolbig"></div>
+    </div>
+    <dl class="rows">
+      <dt>{{tol}}</dt><dd id="o_tol">–</dd>
+      <dt>{{range}}</dt><dd id="o_range">–</dd>
+      <dt id="dt_tc" hidden>{{tc}}</dt><dd id="o_tc" hidden>–</dd>
+      <dt>{{series}}</dt><dd id="o_series">–</dd>
+    </dl>
+    <div class="ok-box" id="rnote" hidden></div>
+  </section>
+</div>

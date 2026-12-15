@@ -1,0 +1,38 @@
+[
+  {
+    "slug": "qr",
+    "url": "https://qr.c2coder.eu/{lang}/",
+    "icon": "M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 14h2v2h-2zM14 18h2v2h-2zM18 18h2v2h-2zM16 16h2v2h-2z",
+    "tags": ["qr", "payment"],
+    "name": { "cs": "QR generátor", "en": "QR code generator" },
+    "description": {
+      "cs": "Text, Wi-Fi, vizitka, QR Platba a SEPA. Export do SVG, PNG i KiCadu, s veřejným API.",
+      "en": "Text, Wi-Fi, vCard, QR Platba and SEPA. Export to SVG, PNG or KiCad, with a free API."
+    }
+  },
+  {
+    "slug": "resistor-color-code",
+    "icon": "M2 12h4M18 12h4M6 8h12v8H6zM9 8v8M12 8v8M15 8v8",
+    "tags": ["electronics", "passive"]
+  },
+  {
+    "slug": "pcb-trace-width",
+    "icon": "M3 6h6l4 4h8M3 18h8l4-4h6M3 6v0M21 10v0",
+    "tags": ["electronics", "pcb"]
+  },
+  {
+    "slug": "led-resistor",
+    "icon": "M2 12h5M17 12h5M7 7v10l10-5zM17 7v10M14 4l2-2M17 6l2-2",
+    "tags": ["electronics", "led", "passive"]
+  },
+  {
+    "slug": "rc-rl-lc-filter",
+    "icon": "M3 8h6c3 0 4 8 8 8h4M3 20h18M3 4v16",
+    "tags": ["electronics", "filter", "passive"]
+  },
+  {
+    "slug": "crystal-capacitors",
+    "icon": "M9 6v12M15 6v12M10.5 8h3v8h-3zM2 12h7M15 12h7M5 12v5M19 12v5M3 17h4M17 17h4",
+    "tags": ["electronics", "mcu", "passive"]
+  }
+]

@@ -1,0 +1,37 @@
+<div class="layout">
+  <section class="panel">
+    <fieldset>
+      <div class="f full"><span>{{mode}}</span>
+        <div class="seg full" id="mode"><button type="button" data-v="iw" class="on">{{mode_iw}}</button><button type="button" data-v="wi">{{mode_wi}}</button></div></div>
+      <label class="f" id="l_cur"><span>{{current}}</span><span class="num"><input id="cur" value="1" inputmode="decimal"><i>A</i></span></label>
+      <label class="f" id="l_wid" hidden><span>{{width_in}}</span><span class="num"><input id="wid" value="0.3" inputmode="decimal"><i>mm</i></span></label>
+      <label class="f"><span>{{dt}}</span><span class="num"><input id="dt" value="10" inputmode="decimal"><i>°C</i></span></label>
+      <div class="f full"><span>{{copper}}</span>
+        <div class="seg full" id="cu"><button type="button" data-v="0.5">0.5 oz</button><button type="button" data-v="1" class="on">1 oz</button><button type="button" data-v="2">2 oz</button><button type="button" data-v="3">3 oz</button><button type="button" data-v="custom">{{custom}}</button></div></div>
+      <label class="f" id="l_um" hidden><span>{{thickness}}</span><span class="num"><input id="um" value="35" inputmode="decimal"><i>µm</i></span></label>
+      <div class="f full"><span>{{layer}}</span>
+        <div class="seg full" id="ly"><button type="button" data-v="ext" class="on">{{ext}}</button><button type="button" data-v="int">{{int}}</button></div></div>
+      <label class="f"><span>{{ambient}}</span><span class="num"><input id="amb" value="25" inputmode="decimal"><i>°C</i></span></label>
+      <label class="f"><span>{{length}}</span><span class="num"><input id="len" value="50" inputmode="decimal"><i>mm</i></span></label>
+    </fieldset>
+    <p class="note">{{tip}}</p>
+  </section>
+  <section class="panel sticky">
+    <h2>{{result}}</h2>
+    <div class="result">
+      <div class="big"><span id="r_main">–</span> <small id="r_sub"></small></div>
+      <div class="hint" id="r_hint"></div>
+    </div>
+    <dl class="rows">
+      <dt>{{o_area}}</dt><dd id="o_area">–</dd>
+      <dt>{{o_thk}}</dt><dd id="o_thk">–</dd>
+      <dt>{{o_temp}}</dt><dd id="o_temp">–</dd>
+      <dt>{{o_r}}</dt><dd id="o_r">–</dd>
+      <dt>{{o_v}}</dt><dd id="o_v">–</dd>
+      <dt>{{o_p}}</dt><dd id="o_p">–</dd>
+    </dl>
+    <div class="err" id="err" hidden></div>
+    <div class="warn" id="warn" hidden></div>
+    <div class="sheet" style="margin-top:16px"><svg id="diag" viewBox="0 0 340 170" aria-hidden="true"></svg></div>
+  </section>
+</div>

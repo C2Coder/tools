@@ -20,19 +20,16 @@
 <meta name="twitter:title" content="{{meta.title}}">
 <meta name="twitter:description" content="{{meta.description}}">
 <script type="application/ld+json">{{jsonld}}</script>
-<meta name="theme-color" content="#f3f0e8" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#121211" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1d2125" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/static/style.css?v={{v}}">
+<link rel="stylesheet" href="/static/style.css?v={{v}}">{{css}}
 <script src="/static/theme.js"></script>
 <script src="/static/analytics.js?v={{v}}" defer></script>
 </head>
 <body>
 <header class="bar">
-  <span class="mark"><span class="mark-sq"></span><span class="crumb"><a href="/{{lang}}/">tools<span class="dim host">.c2coder.eu</span></a>{{crumb}}</span></span>
+  <span class="crumb"><a href="{{home}}">tools<span class="host">.c2coder.eu</span></a>{{crumb}}</span>
   <div class="side">
     <span class="lang"><a class="lnk{{on_cs}}" href="{{path_cs}}" hreflang="cs" lang="cs">CZ</a>/<a class="lnk{{on_en}}" href="{{path_en}}" hreflang="en" lang="en">EN</a></span>
     <button type="button" class="theme" id="theme" title="{{c.theme}}">
@@ -48,7 +45,6 @@
 <footer class="foot">
   <span>{{c.local}}</span>
   <a href="https://github.com/c2coder/tools">GitHub</a>
-  <a href="https://qr.c2coder.eu/">{{c.qr}}</a>
   <a href="https://c2coder.eu/">C2Coder</a>
   <button type="button" class="lnk" id="cookies">{{c.cookies}}</button>
 </footer>

@@ -2,7 +2,6 @@
   "cs": {
     "theme": "Přepnout světlý / tmavý režim",
     "local": "Vše běží jen ve vašem prohlížeči.",
-    "qr": "QR generátor",
     "cookies": "Cookies",
     "consent": "Analytické cookies mi pomáhají vidět, jak se web používá.",
     "decline": "Odmítnout",
@@ -25,7 +24,6 @@
   "en": {
     "theme": "Toggle light / dark",
     "local": "Everything runs only in your browser.",
-    "qr": "QR generator",
     "cookies": "Cookies",
     "consent": "Analytics cookies help me see how the site is used.",
     "decline": "Decline",

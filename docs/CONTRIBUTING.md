@@ -7,6 +7,7 @@ src/tools/my-tool/
   index.html     page body, text as {{key}} placeholders
   strings.json   {"cs": {...}, "en": {...}} - same keys in both
   app.js         the logic (any other files here are copied too)
+  style.css      optional, styles for this tool only
 ```
 
 `src/tools.json`:
@@ -16,13 +17,14 @@ src/tools/my-tool/
 ```
 
 - `icon` - SVG path data for a 24x24 stroke icon (shown on the landing page)
-- `tags` - keys from `src/strings.json` (`tag.<name>`), add new ones there in both languages
+- `tags` - used by the search on the landing page, keys from `src/strings.json` (`tag.<name>`), add new ones there in both languages
 - `scripts` - optional, list of JS files to load in order, default `["app.js"]`
+- `host` - optional, the tool's own domain (`https://qr.c2coder.eu`), see `docs/README.md`
 - An external tool has `url` (may contain `{lang}`), `name` and `description` in cs and en instead of a folder.
 
 ## strings.json
 
-Required keys: `name` (card title and breadcrumb), `card` (one sentence for the card), `meta.title` (under ~60 characters, ends with "- C2Coder Tools"), `meta.description` (under ~155 characters), `h1` (hidden heading for search engines). Everything else is up to you.
+Required keys: `name` (title on the landing page and breadcrumb), `card` (one sentence for the card), `meta.title` (under ~60 characters, ends with "- C2Coder Tools"), `meta.description` (under ~155 characters), `h1` (hidden heading for search engines). Everything else is up to you.
 
 Keys starting with `js.` are also available in JavaScript: `t('js.some_key', { n: 3 })` replaces `{n}`.
 
@@ -32,7 +34,7 @@ The build fails when a key is missing in one language or a placeholder is unknow
 
 Look at `src/tools/led-resistor/` and copy it. The shared stylesheet `src/static/style.css` has everything you should need:
 
-- `.layout` - two columns (inputs / result), one on mobile; `.panel` cards, `.sticky` for the result panel
+- `.layout` - two columns (inputs / result), one on mobile; `.panel` boxes, `.sticky` for the result panel
 - `fieldset` with `.f` labels, `.num` inputs with a unit suffix, `.seg` segmented buttons, `.tabs`
 - `.big` result, `.rows` key/value list, `.err` / `.warn` boxes, `.sheet` for SVG drawings and plots
 - No page titles or intro text - the tool itself is the page.

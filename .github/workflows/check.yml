@@ -11,4 +11,4 @@ jobs:
       - run: python3 build.py --check
       - run: python3 build.py
       - name: No em-dashes
-        run: "! grep -rn $'—' src"
+        run: "! grep -rn --exclude=caption-font.json $'—' src"

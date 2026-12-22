@@ -21,7 +21,7 @@ LANGS = ("cs", "en")
 ROOT = Path(__file__).resolve().parent
 SRC = ROOT / "src"
 DIST = ROOT / "dist"
-PAGE_FILES = {"index.html", "strings.json"}  # everything else in a tool folder is copied as an asset
+PAGE_FILES = {"index.html", "strings.json", "favicon.svg"}  # everything else in a tool folder is copied as an asset
 VAR = re.compile(r"\{\{([\w.\-]+)\}\}")
 
 errors = []
@@ -69,6 +69,11 @@ def fill(template, values, where):
     return VAR.sub(sub, template)
 
 
+def own_dir(tool):
+    """Folder in dist/ served as the root of a tool's own domain: https://qr.c2coder.eu -> _qr."""
+    return "_" + tool["slug"]
+
+
 def page_url(lang, slug):
     return f"/{lang}/" + (f"{slug}/" if slug else "")
 
@@ -91,7 +96,8 @@ def esc(s):
     return html.escape(s, quote=True)
 
 
-def render(layout, common, lang, slug, strings, body_tpl, crumb, jsonld, scripts, v, where):
+def render(layout, common, lang, slug, strings, body_tpl, crumb, jsonld, scripts, v, where, css="", host=None, on_host=False):
+    """host: the tool's own domain (canonical), on_host: this copy is the one served there."""
     values = {f"c.{k}" if not k.startswith("c.") else k: s for k, s in common[lang].items()}
     values.update(strings)
     for k in ("meta.title", "meta.description", "h1"):
@@ -99,13 +105,16 @@ def render(layout, common, lang, slug, strings, body_tpl, crumb, jsonld, scripts
             err(f"{where}: missing string \"{k}\"")
             values[k] = ""
     body = fill(body_tpl, values, where)
-    path = {l: page_url(l, slug) for l in LANGS}
+    path = {l: page_url(l, "" if on_host else slug) for l in LANGS}
+    url = {l: host + page_url(l, "") if host else BASE + page_url(l, slug) for l in LANGS}
     i18n = {k: s for k, s in values.items() if k.startswith("js.")}
     page = {
         "lang": lang,
-        "url": BASE + path[lang],
-        "url_cs": BASE + path["cs"],
-        "url_en": BASE + path["en"],
+        "url": url[lang],
+        "url_cs": url["cs"],
+        "url_en": url["en"],
+        "home": (BASE if on_host else "") + page_url(lang, ""),
+        "css": css,
         "path_cs": path["cs"],
         "path_en": path["en"],
         "on_cs": " on" if lang == "cs" else "",
@@ -135,14 +144,11 @@ def cards(tools, common, lang, tool_strings):
         name, desc = tool_card(tool, lang, tool_strings)
         href = tool_href(tool, lang)
         ext = bool(tool.get("url"))
-        host = tool["url"].split("/")[2] if ext else f"/{tool['slug']}"
-        tags = "".join(f"<span>{esc(common[lang].get('tag.' + t, t))}</span>" for t in tool.get("tags", []))
         terms = " ".join([name, desc] + [common[lang].get("tag." + t, t) for t in tool.get("tags", [])]).lower()
         out.append(
             f'<a class="card" href="{esc(href)}" data-q="{esc(terms)}">'
-            f'<div class="card-top"><span class="card-icon">{ICON.format(esc(tool.get("icon", "")))}</span>'
-            f'<span class="card-host">{esc(host)}{" ↗" if ext else ""}</span></div>'
-            f"<h3>{esc(name)}</h3><p>{esc(desc)}</p><div class=\"tags\">{tags}</div></a>"
+            f'{ICON.format(esc(tool.get("icon", "")))}'
+            f'<div><h3>{esc(name)}{" ↗" if ext else ""}</h3><p>{esc(desc)}</p></div></a>'
         )
     return "\n".join(out)
 
@@ -153,6 +159,31 @@ def tool_card(tool, lang, tool_strings):
         return tool["name"][lang], tool["description"][lang]
     s = tool_strings.get(tool["slug"], {}).get(lang, {})
     return s.get("name", tool["slug"]), s.get("card", "")
+
+
+def write_root(root, base, title, slugs, pages):
+    """Files in the root of a domain: "/" fallback, sitemap.xml and robots.txt."""
+    # fallback for "/" when not behind nginx (nginx redirects by Accept-Language)
+    (root / "index.html").write_text(
+        f'<!doctype html><meta charset="utf-8"><title>{esc(title)}</title>'
+        f'<meta http-equiv="refresh" content="0; url=/en/"><link rel="canonical" href="{base}/en/">'
+        '<a href="/cs/">Česky</a> · <a href="/en/">English</a>\n', encoding="utf-8")
+
+    # sitemap with hreflang alternates
+    urls = []
+    for slug in slugs:
+        lastmod = date.today().isoformat()
+        if slug in pages:
+            mtime = max(f.stat().st_mtime for f in pages[slug].rglob("*") if f.is_file())
+            lastmod = datetime.fromtimestamp(mtime, timezone.utc).date().isoformat()
+        alts = "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{base}{page_url(l, slug)}"/>' for l in LANGS)
+        for lang in LANGS:
+            urls.append(f"<url><loc>{base}{page_url(lang, slug)}</loc><lastmod>{lastmod}</lastmod>{alts}</url>")
+    (root / "sitemap.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
+        + "\n".join(urls) + "\n</urlset>\n", encoding="utf-8")
+    (root / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {base}/sitemap.xml\n", encoding="utf-8")
 
 
 def arg(name):
@@ -223,7 +254,7 @@ def main():
             "inLanguage": lang,
             "description": common[lang]["home.description"],
             "creator": {"@type": "Person", "name": "C2Coder", "url": "https://c2coder.eu/",
-                        "sameAs": ["https://github.com/c2coder", "https://qr.c2coder.eu/"]},
+                        "sameAs": ["https://github.com/c2coder"]},
             "hasPart": [{"@type": "WebApplication", "name": tool_card(t, lang, tool_strings)[0],
                          "url": BASE + tool_href(t, lang) if not t.get("url") else tool_href(t, lang)} for t in tools],
         }
@@ -233,12 +264,13 @@ def main():
         for slug, d in pages.items():
             s = dict(tool_strings[slug][lang])
             tool = next(t for t in tools if t["slug"] == slug)
-            crumb = f' <span class="dim">/</span> <b>{esc(s["name"])}</b>'
+            host = tool.get("host")
+            crumb = f' / <b>{esc(s["name"])}</b>'
             jsonld = {
                 "@context": "https://schema.org",
                 "@type": "WebApplication",
                 "name": s["name"],
-                "url": BASE + page_url(lang, slug),
+                "url": host + page_url(lang, "") if host else BASE + page_url(lang, slug),
                 "description": s.get("meta.description", ""),
                 "applicationCategory": "UtilitiesApplication",
                 "operatingSystem": "Any",
@@ -249,13 +281,21 @@ def main():
                 "creator": {"@type": "Person", "name": "C2Coder", "url": "https://c2coder.eu/"},
                 "isPartOf": {"@type": "WebSite", "name": "C2Coder Tools", "url": BASE + page_url(lang, "")},
             }
+            if "ld.features" in s:
+                jsonld["featureList"] = s["ld.features"].split("|")
+            if "ld.api_name" in s:
+                jsonld = [jsonld, {"@context": "https://schema.org", "@type": "WebAPI", "name": s["ld.api_name"],
+                                   "url": f"{host}/api/docs", "documentation": f"{host}/api/docs", "description": s["ld.api_description"]}]
+            css = f'\n<link rel="stylesheet" href="/assets/{slug}/style.css?v={v}">' if (d / "style.css").is_file() else ""
             scripts = [f'<script src="/assets/{slug}/{js}?v={v}"></script>' for js in tool.get("scripts", ["app.js"])]
             for js in tool.get("scripts", ["app.js"]):
                 if not (d / js).is_file():
                     err(f"src/tools/{slug}/{js} missing (listed in tools.json scripts)")
             tpl = (d / "index.html").read_text(encoding="utf-8")
-            out[f"{lang}/{slug}/index.html"] = render(layout, common, lang, slug, s, tpl, crumb, jsonld, scripts, v,
-                                                     f"src/tools/{slug}/index.html ({lang})")
+            args = (layout, common, lang, slug, s, tpl, crumb, jsonld, scripts, v, f"src/tools/{slug}/index.html ({lang})", css, host)
+            out[f"{lang}/{slug}/index.html"] = render(*args)
+            if host:
+                out[f"{own_dir(tool)}/{lang}/index.html"] = render(*args, on_host=True)
 
     if errors:
         print("Build failed:", file=sys.stderr)
@@ -284,29 +324,13 @@ def main():
                 dst.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy(f, dst)
 
-    # fallback for "/" when not behind nginx (nginx redirects by Accept-Language)
-    (DIST / "index.html").write_text(
-        '<!doctype html><meta charset="utf-8"><title>C2Coder Tools</title>'
-        '<meta http-equiv="refresh" content="0; url=/en/"><link rel="canonical" href="https://tools.c2coder.eu/en/">'
-        '<a href="/cs/">Česky</a> · <a href="/en/">English</a>\n', encoding="utf-8")
-
-    # sitemap with hreflang alternates
-    today = date.today().isoformat()
-    urls = []
-    for slug in [""] + list(pages):
-        if slug:
-            mtime = max(f.stat().st_mtime for f in pages[slug].rglob("*") if f.is_file())
-            lastmod = datetime.fromtimestamp(mtime, timezone.utc).date().isoformat()
-        else:
-            lastmod = today
-        alts = "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{BASE}{page_url(l, slug)}"/>' for l in LANGS)
-        for lang in LANGS:
-            urls.append(f"<url><loc>{BASE}{page_url(lang, slug)}</loc><lastmod>{lastmod}</lastmod>{alts}</url>")
-    (DIST / "sitemap.xml").write_text(
-        '<?xml version="1.0" encoding="UTF-8"?>\n'
-        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
-        + "\n".join(urls) + "\n</urlset>\n", encoding="utf-8")
-    (DIST / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n", encoding="utf-8")
+    write_root(DIST, BASE, "C2Coder Tools", [""] + [t["slug"] for t in tools if t["slug"] in pages and not t.get("host")], pages)
+    for tool in tools:
+        if tool.get("host") and tool["slug"] in pages:
+            root, d = DIST / own_dir(tool), pages[tool["slug"]]
+            write_root(root, tool["host"], tool_strings[tool["slug"]]["en"]["name"], [""], {"": d})
+            icon = d / "favicon.svg"
+            shutil.copy(icon if icon.is_file() else SRC / "static" / "favicon.svg", root / "favicon.svg")
     print(f"Built {len(out)} pages into {DIST}")
 
 

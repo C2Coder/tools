@@ -1,0 +1,180 @@
+<form id="f" class="layout" autocomplete="off">
+
+  <!-- CONTENT -->
+  <section class="panel content">
+    <div class="tabs" id="types" role="tablist">
+      <button type="button" data-type="text" class="on">{{t.text}}</button>
+      <button type="button" data-type="wifi">Wi-Fi</button>
+      <button type="button" data-type="contact">{{t.contact}}</button>
+      <button type="button" data-type="email">{{t.email}}</button>
+      <button type="button" data-type="sms">SMS</button>
+      <button type="button" data-type="tel">{{t.tel}}</button>
+      <button type="button" data-type="geo">{{t.geo}}</button>
+      <button type="button" data-type="pay">{{t.pay}}</button>
+    </div>
+
+    <fieldset data-for="text">
+      <label class="f full"><span>{{f.text}}</span>
+        <textarea id="text" rows="4" spellcheck="false">https://c2coder.eu</textarea></label>
+    </fieldset>
+
+    <fieldset data-for="wifi" hidden>
+      <label class="f"><span>{{f.ssid}}</span><input id="wifi_ssid"></label>
+      <label class="f"><span>{{f.pass}}</span><input id="wifi_pass"></label>
+      <label class="f"><span>{{f.sec}}</span>
+        <select id="wifi_sec"><option value="WPA">WPA / WPA2 / WPA3</option><option value="WEP">WEP</option><option value="nopass">{{f.none}}</option></select></label>
+      <label class="chk"><input type="checkbox" id="wifi_hidden"><span>{{f.hidden}}</span></label>
+    </fieldset>
+
+    <fieldset data-for="contact" hidden>
+      <label class="f"><span>{{f.first}}</span><input id="vc_first"></label>
+      <label class="f"><span>{{f.last}}</span><input id="vc_last"></label>
+      <label class="f"><span>{{f.phone}}</span><input id="vc_tel" type="tel"></label>
+      <label class="f"><span>{{f.email}}</span><input id="vc_email" type="email"></label>
+      <label class="f"><span>{{f.org}}</span><input id="vc_org"></label>
+      <label class="f"><span>{{f.job}}</span><input id="vc_title"></label>
+      <label class="f"><span>{{f.web}}</span><input id="vc_url"></label>
+      <label class="f"><span>{{f.adr}}</span><input id="vc_adr" placeholder="{{f.adr_ph}}"></label>
+    </fieldset>
+
+    <fieldset data-for="email" hidden>
+      <label class="f"><span>{{f.to}}</span><input id="em_to" type="email"></label>
+      <label class="f"><span>{{f.subject}}</span><input id="em_sub"></label>
+      <label class="f full"><span>{{f.message}}</span><textarea id="em_body" rows="3"></textarea></label>
+    </fieldset>
+
+    <fieldset data-for="sms" hidden>
+      <label class="f"><span>{{f.phone_no}}</span><input id="sms_to" type="tel" placeholder="+420 …"></label>
+      <label class="f full"><span>{{f.message}}</span><textarea id="sms_body" rows="3"></textarea></label>
+    </fieldset>
+
+    <fieldset data-for="tel" hidden>
+      <label class="f"><span>{{f.phone_no}}</span><input id="tel_no" type="tel" placeholder="+420 …"></label>
+    </fieldset>
+
+    <fieldset data-for="geo" hidden>
+      <label class="f"><span>{{f.lat}}</span><input id="geo_lat" inputmode="decimal" placeholder="50.0874"></label>
+      <label class="f"><span>{{f.lon}}</span><input id="geo_lon" inputmode="decimal" placeholder="14.4213"></label>
+      <label class="f full"><span>{{f.geo_paste}}</span><input id="geo_paste" placeholder="50.0874, 14.4213"></label>
+    </fieldset>
+
+    <fieldset data-for="pay" hidden>
+      <div class="full loadrow">
+        <button type="button" class="btn" id="load_cam">{{load.cam}}</button>
+        <button type="button" class="btn" id="load_img">{{load.img}}</button>
+        <span class="hint">{{load.paste}}</span>
+      </div>
+      <div class="err full" id="load_err" hidden></div>
+      <em class="hint ok full" id="load_ok" hidden></em>
+      <div class="seg full" id="paystd">
+        <button type="button" data-v="spd" class="on">QR Platba <small>CZ</small></button>
+        <button type="button" data-v="epc">SEPA <small>EU</small></button>
+      </div>
+      <label class="f full"><span>{{p.acc}}</span>
+        <input id="pay_acc" spellcheck="false" placeholder="{{p.acc_ph}}">
+        <em class="hint" id="pay_acc_hint"></em></label>
+      <label class="f"><span>{{p.am}}</span><input id="pay_am" inputmode="decimal" placeholder="0.00"></label>
+      <label class="f spd"><span>{{p.cc}}</span>
+        <select id="pay_cc"><option>CZK</option><option>EUR</option><option>USD</option><option>GBP</option><option>PLN</option></select></label>
+      <label class="f spd"><span>{{p.vs}}</span><input id="pay_vs" inputmode="numeric" maxlength="10"></label>
+      <label class="f spd"><span>{{p.ks}}</span><input id="pay_ks" inputmode="numeric" maxlength="10"></label>
+      <label class="f spd"><span>{{p.ss}}</span><input id="pay_ss" inputmode="numeric" maxlength="10"></label>
+      <label class="f spd"><span>{{p.dt}}</span><input id="pay_dt" type="date"></label>
+      <label class="f"><span>{{p.rn}}</span><input id="pay_rn" maxlength="70"></label>
+      <label class="f epc" hidden><span>{{p.bic}}</span><input id="pay_bic" spellcheck="false" maxlength="11"></label>
+      <label class="f full"><span>{{p.msg}}</span><input id="pay_msg" maxlength="140"></label>
+    </fieldset>
+
+    <div class="payload"><span>{{payload}}</span><code id="payload"></code></div>
+  </section>
+
+  <!-- PREVIEW -->
+  <section class="preview">
+    <div class="sheet">
+      <div class="dim-x"><span id="dimx"></span></div>
+      <div class="stage" id="stage"></div>
+      <div class="dim-y"><span id="dimy"></span></div>
+    </div>
+    <div class="meta" id="meta"></div>
+    <div class="err" id="err" hidden></div>
+
+    <div class="export">
+      <button type="button" class="btn primary" data-dl="png">PNG</button>
+      <button type="button" class="btn" data-dl="jpg">JPG</button>
+      <button type="button" class="btn" data-dl="svg">SVG</button>
+      <button type="button" class="btn" data-dl="kicad" title="{{kicad_title}}">KiCad</button>
+      <button type="button" class="btn" id="copy" title="{{copy_title}}">{{copy}}</button>
+    </div>
+    <p class="note"><a href="https://qr.c2coder.eu/api/docs">{{api}}</a></p>
+  </section>
+
+  <!-- STYLE -->
+  <section class="panel style">
+    <div class="group">
+      <h2>{{s.modules}}</h2>
+      <div class="picks" id="dots" data-name="dots"></div>
+    </div>
+    <div class="group two">
+      <div>
+        <h2>{{s.eyeo}}</h2>
+        <div class="picks sm" id="eyeo" data-name="eyeo"></div>
+      </div>
+      <div>
+        <h2>{{s.eyei}}</h2>
+        <div class="picks sm" id="eyei" data-name="eyei"></div>
+      </div>
+    </div>
+
+    <div class="group">
+      <h2>{{s.color}}</h2>
+      <div class="colors">
+        <label class="sw"><input type="color" id="fg" value="#141414"><span>{{s.c_mod}}</span><code id="fg_v"></code></label>
+        <label class="sw"><input type="color" id="eye" value="#141414"><span>{{s.c_eye}}</span><code id="eye_v"></code></label>
+        <label class="sw"><input type="color" id="bg" value="#ffffff"><span>{{s.c_bg}}</span><code id="bg_v"></code></label>
+      </div>
+      <div class="row">
+        <label class="chk"><input type="checkbox" id="eyelink" checked><span>{{s.eyelink}}</span></label>
+        <label class="chk"><input type="checkbox" id="transp"><span>{{s.transp}}</span></label>
+      </div>
+      <div class="presets" id="presets"></div>
+      <div class="warn" id="contrast" hidden></div>
+    </div>
+
+    <div class="group">
+      <h2>{{s.caption}}</h2>
+      <label class="f"><input id="caption" maxlength="100" placeholder="{{s.caption_ph}}"></label>
+      <div class="seg full" id="cappos">
+        <button type="button" data-v="top">{{s.top}}</button>
+        <button type="button" data-v="bottom" class="on">{{s.bottom}}</button>
+      </div>
+      <div class="warn" id="cap_warn" hidden></div>
+    </div>
+
+    <div class="group">
+      <h2>{{s.size}}</h2>
+      <label class="rng"><span>{{s.image}}</span><input type="range" id="size" min="128" max="4096" step="16" value="1024"><span class="num"><input type="number" id="size_n" min="64" max="8192" step="1" value="1024"><i>px</i></span></label>
+      <label class="rng"><span>{{s.quiet}}</span><input type="range" id="margin" min="0" max="10" step="1" value="4"><span class="num"><input type="number" id="margin_n" min="0" max="20" step="1" value="4"><i>mod</i></span></label>
+      <label class="rng"><span>{{s.physical}}</span><input type="range" id="mm" min="5" max="100" step="0.5" value="20"><span class="num"><input type="number" id="mm_n" min="3" max="300" step="0.1" value="20"><i>mm</i></span></label>
+      <div class="warn" id="mmwarn" hidden></div>
+    </div>
+
+    <div class="group">
+      <h2>{{s.ecc}}</h2>
+      <div class="seg" id="ecc">
+        <button type="button" data-v="L">L <small>7%</small></button>
+        <button type="button" data-v="M" class="on">M <small>15%</small></button>
+        <button type="button" data-v="Q">Q <small>25%</small></button>
+        <button type="button" data-v="H">H <small>30%</small></button>
+      </div>
+    </div>
+  </section>
+</form>
+
+<input type="file" id="load_file" accept="image/*" hidden>
+<div class="modal" id="cam" role="dialog" aria-modal="true" aria-label="{{cam.title}}" hidden>
+  <div class="panel">
+    <video id="cam_video" playsinline muted></video>
+    <p class="hint" id="cam_msg"></p>
+    <button type="button" class="btn" id="cam_cancel">{{cam.cancel}}</button>
+  </div>
+</div>

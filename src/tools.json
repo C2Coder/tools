@@ -1,14 +1,10 @@
 [
   {
     "slug": "qr",
-    "url": "https://qr.c2coder.eu/{lang}/",
+    "host": "https://qr.c2coder.eu",
+    "scripts": ["qrcode.js", "app.js"],
     "icon": "M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 14h2v2h-2zM14 18h2v2h-2zM18 18h2v2h-2zM16 16h2v2h-2z",
-    "tags": ["qr", "payment"],
-    "name": { "cs": "QR generátor", "en": "QR code generator" },
-    "description": {
-      "cs": "Text, Wi-Fi, vizitka, QR Platba a SEPA. Export do SVG, PNG i KiCadu, s veřejným API.",
-      "en": "Text, Wi-Fi, vCard, QR Platba and SEPA. Export to SVG, PNG or KiCad, with a free API."
-    }
+    "tags": ["qr", "payment"]
   },
   {
     "slug": "resistor-color-code",

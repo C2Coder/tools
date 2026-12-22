@@ -1,0 +1,17 @@
+[Unit]
+Description=QR code API (qr.c2coder.eu/api)
+After=network.target
+
+[Service]
+User=c2coder
+WorkingDirectory=/home/c2coder/Codes/Projects/Tools
+ExecStart=/home/c2coder/Codes/Projects/Tools/.venv/bin/uvicorn main:app --app-dir api --host 127.0.0.1 --port 8326 --workers 2
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=read-only
+
+[Install]
+WantedBy=multi-user.target

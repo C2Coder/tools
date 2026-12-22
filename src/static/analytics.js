@@ -1,4 +1,6 @@
-const GA_ID = 'G-CMBSTVRPMK';
+// qr.c2coder.eu has its own GA4 property
+const SITE = location.hostname.startsWith('qr.') ? 'qr' : 'tools';
+const GA_ID = SITE === 'qr' ? 'G-W311NH7NRF' : 'G-CMBSTVRPMK';
 
 window.dataLayer = window.dataLayer || [];
 function gtag() { dataLayer.push(arguments); }
@@ -8,8 +10,8 @@ gtag('consent', 'default', { analytics_storage: 'denied', ad_storage: 'denied', 
   const bar = document.getElementById('consent');
   let loaded = false;
 
-  const get = () => { try { return localStorage.getItem('tools-consent'); } catch { return null; } };
-  const set = v => { try { localStorage.setItem('tools-consent', v); } catch {} };
+  const get = () => { try { return localStorage.getItem(SITE + '-consent'); } catch { return null; } };
+  const set = v => { try { localStorage.setItem(SITE + '-consent', v); } catch {} };
 
   function load() {
     gtag('consent', 'update', { analytics_storage: 'granted' });

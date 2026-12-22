@@ -3,8 +3,11 @@
 Live at https://tools.c2coder.eu, public repo github.com/c2coder/tools. Design: `design.md`. How a tool is built: `CONTRIBUTING.md`.
 
 - `build.py` renders `src/` into `dist/` (`/cs/<slug>/`, `/en/<slug>/`, sitemap with hreflang, robots). `dist/` is gitignored but synced by Syncthing.
-- Deploy: hetzner nginx serves `dist/` directly (`deploy/nginx.conf`). After content changes just run `python3 build.py` on the laptop. `sudo bash deploy/deploy.sh` only after nginx changes (first run also gets the cert).
+- Deploy: hetzner nginx serves `dist/` directly (`deploy/nginx.conf`). After content changes just run `python3 build.py` on the laptop.
 - `/` redirects to `/cs/` or `/en/`: `lang` cookie set by the CZ/EN switch, else Accept-Language (cs/sk -> cs).
 - GA4: property tools.c2coder.eu, `G-CMBSTVRPMK`, loads only after consent (`src/static/analytics.js`, localStorage `tools-consent`).
 - CI (`.github/workflows/check.yml`) runs `build.py --check` on PRs.
-- QR generator stays its own site (`Projects/QR`), linked from `tools.json`.
+- Style: plain and flat - system font, neutral grays, one blue accent, thin borders. No animations, transitions, shadows or web fonts.
+- `deploy.sh` sets up both domains and the API. Run it again after nginx or `api/` changes.
+- QR tool: `src/tools/qr/`, details in `qr.md`. `"host"` in `tools.json` makes `build.py` render it twice: `/<lang>/qr/` on tools and `dist/_qr/` as the root of qr.c2coder.eu (`/cs/`, `/en/`, own sitemap, robots, favicon). Canonical is qr.c2coder.eu.
+- qr.c2coder.eu has its own GA4 property `G-W311NH7NRF` and consent key `qr-consent`, picked by hostname in `analytics.js`.

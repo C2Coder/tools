@@ -16,18 +16,6 @@ function t(key, vars) {
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 
-// Theme toggle
-(() => {
-  const b = document.getElementById('theme');
-  if (!b) return;
-  b.onclick = () => {
-    const root = document.documentElement;
-    const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
-    root.dataset.theme = dark ? 'light' : 'dark';
-    try { localStorage.setItem('tools-theme', root.dataset.theme); } catch {}
-  };
-})();
-
 // Remember the chosen language so "/" sends you back to it.
 document.querySelectorAll('.lang a').forEach(a => a.addEventListener('click', () => {
   document.cookie = 'lang=' + a.hreflang + '; path=/; max-age=31536000; samesite=lax';

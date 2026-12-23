@@ -20,18 +20,19 @@
 <meta name="twitter:title" content="{{meta.title}}">
 <meta name="twitter:description" content="{{meta.description}}">
 <script type="application/ld+json">{{jsonld}}</script>
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#1d2125" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f3f0e8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121211" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/fonts.css?v={{v}}">
 <link rel="stylesheet" href="/static/style.css?v={{v}}">{{css}}
 <script src="/static/theme.js"></script>
 <script src="/static/analytics.js?v={{v}}" defer></script>
 </head>
 <body>
 <header class="bar">
-  <span class="crumb"><a href="{{home}}">tools<span class="host">.c2coder.eu</span></a>{{crumb}}</span>
+  <span class="crumb"><a href="{{home}}">tools<span class="host"><i>.</i>c2coder.eu</span></a>{{crumb}}</span>
   <div class="side">
-    <span class="lang"><a class="lnk{{on_cs}}" href="{{path_cs}}" hreflang="cs" lang="cs">CZ</a>/<a class="lnk{{on_en}}" href="{{path_en}}" hreflang="en" lang="en">EN</a></span>
+    <span class="lang"><a class="lnk{{on_cs}}" href="{{path_cs}}" hreflang="cs" lang="cs">CZ</a><a class="lnk{{on_en}}" href="{{path_en}}" hreflang="en" lang="en">EN</a></span>
     <button type="button" class="theme" id="theme" title="{{c.theme}}">
       <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></svg>
       <svg class="moon" viewBox="0 0 24 24"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>

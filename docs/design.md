@@ -7,7 +7,7 @@ Static site with small browser-only tools, public repo `c2coder/tools` (MIT). Ev
 ```
 build.py              stdlib-only Python, renders src/ -> dist/ (cs + en)
 src/
-  common/             style.css (flat, neutral grays, blue accent, system font, theme toggle),
+  common/             style.css (engineering notebook look, see README.md, theme toggle),
                       layout.html (header, lang switch, footer, consent bar), common.js (theme, E-series, number formatting/parsing with SI prefixes)
   index.html          landing page, cards generated from tools.json
   tools.json          list of tools: slug, cs/en name + description, tags, optional external url (qr.c2coder.eu)

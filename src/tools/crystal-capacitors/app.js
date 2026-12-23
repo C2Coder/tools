@@ -9,11 +9,11 @@ function calc() {
   const eq = mode === 'eq';
   $('#f_c1').hidden = $('#f_c2').hidden = eq;
   // inputs are in pF; "12p" style input (already farads) is converted back
-  const pf = v => (v > 0 && v < 1e-6 ? v * 1e12 : v);
-  const cl = pf(readNum($('#cl'), { min: 0 }));
-  const cst = pf(readNum($('#cst'), { min: 0 }));
-  const c1 = eq ? NaN : pf(readNum($('#c1'), { min: 0 }));
-  const c2 = eq ? NaN : pf(readNum($('#c2'), { min: 0 }));
+  const toPf = v => (v > 0 && v < 1e-6 ? v * 1e12 : v);
+  const cl = toPf(readNum($('#cl'), { min: 0 }));
+  const cst = toPf(readNum($('#cst'), { min: 0 }));
+  const c1 = eq ? NaN : toPf(readNum($('#c1'), { min: 0 }));
+  const c2 = eq ? NaN : toPf(readNum($('#c2'), { min: 0 }));
   const err = $('#err');
   const out = { r_main: '–', r_sub: '', o_exact: '–', o_ser: '–', o_cl: '–', o_dev: '–' };
   err.hidden = true;

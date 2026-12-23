@@ -1,0 +1,5 @@
+<svg viewBox="0 0 320 140" aria-hidden="true">
+<path d="M44 14v106h256" /><path d="M44 40h256M172 14v106" class="a" stroke-dasharray="5 4" stroke-width="1.2"/>
+<path d="M44 26C110 26 140 27 172 40S230 78 286 114" stroke-width="2.6"/><circle class="a af" cx="172" cy="40" r="4.5"/>
+<text x="298" y="34" text-anchor="end">-3 dB</text><text x="180" y="112">fc</text><text x="34" y="30" text-anchor="end">0</text>
+</svg>

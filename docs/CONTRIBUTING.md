@@ -8,6 +8,7 @@ src/tools/my-tool/
   strings.json   {"cs": {...}, "en": {...}} - same keys in both
   app.js         the logic (any other files here are copied too)
   style.css      optional, styles for this tool only
+  drawing.svg    drawing for the landing page, viewBox 0 0 320 140, inlined
 ```
 
 `src/tools.json`:
@@ -16,9 +17,10 @@ src/tools/my-tool/
 { "slug": "my-tool", "icon": "M4 4h16v16H4z", "tags": ["electronics"] }
 ```
 
-- `icon` - SVG path data for a 24x24 stroke icon (shown on the landing page)
+- `icon` - SVG path data for a 24x24 stroke icon (shown on the landing page when there is no `drawing.svg`)
 - `tags` - used by the search on the landing page, keys from `src/strings.json` (`tag.<name>`), add new ones there in both languages
 - `scripts` - optional, list of JS files to load in order, default `["app.js"]`
+- `drawing.svg` is stroked with ink by default, class `a` = orange stroke, `af` = orange fill, `<text>` is styled too
 - `host` - optional, the tool's own domain (`https://qr.c2coder.eu`), see `docs/README.md`
 - An external tool has `url` (may contain `{lang}`), `name` and `description` in cs and en instead of a folder.
 

@@ -21,7 +21,7 @@ LANGS = ("cs", "en")
 ROOT = Path(__file__).resolve().parent
 SRC = ROOT / "src"
 DIST = ROOT / "dist"
-PAGE_FILES = {"index.html", "strings.json", "favicon.svg"}  # everything else in a tool folder is copied as an asset
+PAGE_FILES = {"index.html", "strings.json", "favicon.svg", "drawing.svg"}  # everything else in a tool folder is copied as an asset
 VAR = re.compile(r"\{\{([\w.\-]+)\}\}")
 
 errors = []
@@ -138,6 +138,14 @@ def render(layout, common, lang, slug, strings, body_tpl, crumb, jsonld, scripts
 ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="{}"/></svg>'
 
 
+def drawing(tool):
+    """drawing.svg of the tool, inlined so it follows the theme. Without one, the icon."""
+    p = SRC / "tools" / tool["slug"] / "drawing.svg"
+    if p.is_file():
+        return p.read_text(encoding="utf-8").strip()
+    return ICON.format(esc(tool.get("icon", ""))).replace("<svg", '<svg class="icon"', 1)
+
+
 def cards(tools, common, lang, tool_strings):
     out = []
     for tool in tools:
@@ -147,7 +155,7 @@ def cards(tools, common, lang, tool_strings):
         terms = " ".join([name, desc] + [common[lang].get("tag." + t, t) for t in tool.get("tags", [])]).lower()
         out.append(
             f'<a class="card" href="{esc(href)}" data-q="{esc(terms)}">'
-            f'{ICON.format(esc(tool.get("icon", "")))}'
+            f'<div class="draw">{drawing(tool)}</div>'
             f'<div><h3>{esc(name)}{" ↗" if ext else ""}</h3><p>{esc(desc)}</p></div></a>'
         )
     return "\n".join(out)

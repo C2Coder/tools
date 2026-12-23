@@ -34,7 +34,7 @@ The build fails when a key is missing in one language or a placeholder is unknow
 
 ## Page structure
 
-Look at `src/tools/led-resistor/` and copy it. The shared stylesheet `src/static/style.css` has everything you should need:
+Look at `src/tools/led-resistor/` and copy it. The shared stylesheet `src/static/c2/c2.css` (a copy, do not edit it here) has everything you should need:
 
 - `.layout` - two columns (inputs / result), one on mobile; `.panel` boxes, `.sticky` for the result panel
 - `fieldset` with `.f` labels, `.num` inputs with a unit suffix, `.seg` segmented buttons, `.tabs`

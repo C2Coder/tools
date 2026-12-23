@@ -9,6 +9,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: python3 build.py --check
+      - run: node --test tests/*.test.js
       - run: python3 build.py
       - name: No em-dashes
         run: "! grep -rn --exclude=caption-font.json $'—' src"

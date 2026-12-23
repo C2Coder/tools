@@ -1,0 +1,87 @@
+<div class="pb" id="pb" data-mode="design">
+  <div class="pb-bar">
+    <div class="menu"><button type="button" class="btn" id="b_file" aria-haspopup="true"><span id="dname"></span></button>
+      <div class="pop" id="p_file">
+        <label class="f"><span>{{name_l}}</span><input id="f_name" maxlength="60" autocomplete="off"></label>
+        <div class="items">
+          <button type="button" data-do="new">{{new}}</button>
+          <button type="button" data-do="copy">{{duplicate}}</button>
+          <button type="button" data-do="open">{{open}}</button>
+          <button type="button" data-do="kicad">{{kicad}}</button>
+          <button type="button" data-do="delete" id="b_del">{{delete}}</button>
+        </div>
+        <div class="items" id="designs"></div>
+      </div></div>
+    <div class="seg" id="mode"><button type="button" data-v="design" class="on">{{design}}</button><button type="button" data-v="solder">{{solder}}</button></div>
+    <div class="seg design"><button type="button" id="undo" title="{{undo}} (Ctrl+Z)" aria-label="{{undo}}"><svg viewBox="0 0 24 24"><path d="M9 6L4 11l5 5M4 11h10a5 5 0 0 1 0 10h-3"/></svg></button><button type="button" id="redo" title="{{redo}} (Ctrl+Y)" aria-label="{{redo}}"><svg viewBox="0 0 24 24"><path d="M15 6l5 5-5 5M20 11H10a5 5 0 0 0 0 10h3"/></svg></button></div>
+    <span class="gap"></span>
+    <div class="seg" id="side" title="F"><button type="button" data-v="top" class="on">{{top}}</button><button type="button" data-v="bottom">{{bottom}}</button></div>
+    <div class="menu right"><button type="button" class="btn" aria-haspopup="true">{{view}}</button>
+      <div class="pop" id="p_view">
+        <label class="chk"><input type="checkbox" data-show="labels">{{v_labels}}</label>
+        <label class="chk"><input type="checkbox" data-show="parts">{{v_parts}}</label>
+        <label class="chk"><input type="checkbox" data-show="bottom">{{v_bottom}}</label>
+        <label class="chk"><input type="checkbox" data-show="top">{{v_top}}</label>
+        <label class="chk"><input type="checkbox" data-show="xray">{{v_xray}}</label>
+      </div></div>
+    <div class="menu right"><button type="button" class="btn" aria-haspopup="true">{{export}}</button>
+      <div class="pop"><div class="items">
+        <button type="button" data-do="save">{{x_file}}</button>
+        <button type="button" data-do="share">{{x_link}}</button>
+        <button type="button" data-do="png">PNG</button>
+        <button type="button" data-do="svg">SVG</button>
+        <button type="button" data-do="print">{{x_print}}</button>
+        <button type="button" data-do="csv">{{x_csv}}</button>
+      </div></div></div>
+    <div class="menu right keys"><button type="button" class="btn" aria-haspopup="true" aria-label="{{keys}}" title="{{keys}}">?</button>
+      <div class="pop"><dl>
+        <dt>V W H E</dt><dd>{{k_tools}}</dd>
+        <dt>B I J</dt><dd>{{k_kinds}}</dd>
+        <dt>R</dt><dd>{{rotate}}</dd>
+        <dt>F</dt><dd>{{k_flip}}</dd>
+        <dt>/</dt><dd>{{search}}</dd>
+        <dt>Shift</dt><dd>{{k_shift}}</dd>
+        <dt>Alt</dt><dd>{{k_alt}}</dd>
+        <dt>Ctrl C V D A</dt><dd>{{k_clip}}</dd>
+        <dt>{{k_space}}</dt><dd>{{k_pan}}</dd>
+        <dt>0 + -</dt><dd>{{k_zoom}}</dd>
+      </dl></div></div>
+  </div>
+
+  <aside class="pb-left" id="left">
+    <input id="q" type="text" placeholder="{{search}}" aria-label="{{search}}" autocomplete="off" spellcheck="false">
+    <div id="lib"></div>
+  </aside>
+
+  <section class="pb-mid">
+    <div class="pb-tools design">
+      <div class="seg" id="tools">
+        <button type="button" data-v="select" class="on" title="V">{{t_select}}</button><button type="button" data-v="wire" title="W">{{t_wire}}</button><button type="button" data-v="holes" title="H">{{t_holes}}</button><button type="button" data-v="erase" title="E">{{t_erase}}</button>
+      </div>
+      <div class="seg" id="kinds" hidden><button type="button" data-v="bare" class="on" title="B">{{w_bare}}</button><button type="button" data-v="under" title="I">{{w_under}}</button><button type="button" data-v="top" title="J">{{w_top}}</button></div>
+      <div class="colors" id="colors" hidden></div>
+      <button type="button" class="btn" id="finish" hidden>{{finish}}</button>
+      <button type="button" class="btn" id="turn" hidden>{{rotate}}</button>
+      <button type="button" class="btn" id="cancel" hidden>{{cancel}}</button>
+    </div>
+    <div class="pb-stage" id="stage">
+      <svg id="svg" class="pcb" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="{{h1}}"><g id="g_board"></g><g id="g_over"></g></svg>
+      <button type="button" class="btn" id="example" data-do="example" hidden>{{example}}</button>
+    </div>
+    <div class="pb-status"><span id="status"></span><span class="seg"><button type="button" id="z_out" aria-label="{{zoom_out}}">-</button><button type="button" id="z_fit">{{fit}}</button><button type="button" id="z_in" aria-label="{{zoom_in}}">+</button></span></div>
+  </section>
+
+  <aside class="pb-right" id="right">
+    <div class="design" id="props"></div>
+    <div class="design" id="info">
+      <div class="seg full" id="tabs"><button type="button" data-v="check" class="on">{{check}} <b id="n_check"></b></button><button type="button" data-v="nets">{{nets}}</button><button type="button" data-v="parts">{{parts}}</button></div>
+      <div id="tab"></div>
+    </div>
+    <div class="solder" id="todo"></div>
+  </aside>
+
+  <nav class="pb-nav design"><div class="seg full" id="nav"><button type="button" data-v="left">{{add}}</button><button type="button" data-v="props">{{props}}</button><button type="button" data-v="info">{{check}}</button></div></nav>
+  <div class="toast" id="toast" role="status" hidden></div>
+  <input type="file" id="file" accept=".json,application/json" hidden>
+  <input type="file" id="netfile" accept=".net" hidden>
+</div>

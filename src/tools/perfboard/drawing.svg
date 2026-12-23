@@ -1,0 +1,8 @@
+<svg viewBox="0 0 320 140" aria-hidden="true">
+<g id="pbh" stroke-width="1.2"><circle cx="40" cy="22" r="4"/><circle cx="72" cy="22" r="4"/><circle cx="104" cy="22" r="4"/><circle cx="136" cy="22" r="4"/><circle cx="168" cy="22" r="4"/><circle cx="200" cy="22" r="4"/><circle cx="232" cy="22" r="4"/><circle cx="264" cy="22" r="4"/></g>
+<use href="#pbh" y="32"/><use href="#pbh" y="64"/><use href="#pbh" y="96"/>
+<rect x="24" y="6" width="272" height="128"/>
+<path d="M40 54h20M116 54h20"/><rect x="60" y="45" width="56" height="18" fill="var(--card)"/>
+<rect x="176" y="46" width="48" height="80" fill="var(--card)"/><path d="M192 46a8 8 0 0 0 16 0"/>
+<path class="a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" d="M136 54v64h32M200 22h64v64h-32"/>
+</svg>

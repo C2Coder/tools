@@ -35,7 +35,7 @@ test('pin numbers match KiCad', () => {
   assert.deepEqual(at('d1mini', '9'), ['5V', 9, 7]);
 });
 test('values and bands', () => {
-  for (const [s, v] of [['4k7', 4700], ['4,7k', 4700], ['220', 220], ['0R22', .22], ['100n', 1e-7], ['2u2F', 2.2e-6], ['1M', 1e6], ['10kΩ', 1e4]]) assert.ok(Math.abs(P.parseValue(s) / v - 1) < 1e-9, s);
+  for (const [s, v] of [['4k7', 4700], ['4,7k', 4700], ['220', 220], ['0R22', .22], ['100n', 1e-7], ['2u2F', 2.2e-6], ['1M', 1e6], ['10kΩ', 1e4], ['10uF/50V', 1e-5], ['4u7 16V', 4.7e-6]]) assert.ok(Math.abs(P.parseValue(s) / v - 1) < 1e-9, s);
   assert.ok(Number.isNaN(P.parseValue('abc')));
   assert.equal(P.bands(4700).length, 4);
   assert.equal(P.bands(4990).length, 5);

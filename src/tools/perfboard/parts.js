@@ -15,9 +15,9 @@ const Parts = (() => {
   // ---- values ----------------------------------------------------------------
 
   const MULT = { p: -12, n: -9, u: -6, µ: -6, μ: -6, m: -3, '': 0, R: 0, r: 0, k: 3, K: 3, M: 6, G: 9 };
-  // "4k7", "4,7k", "220", "0R22", "100n", "2u2F", "10uH" -> number, NaN when unreadable
+  // "4k7", "4,7k", "220", "0R22", "100n", "2u2F", "10uF/50V" -> number, NaN when unreadable
   function parseValue(str) {
-    const s = String(str ?? '').trim().replace(/\s+/g, '').replace(',', '.').replace(/(Ω|ohms?|F|H)$/i, '');
+    const s = String(str ?? '').trim().replace(/[\s/]+\d+([.,]\d+)?\s*[VW%]$/i, '').replace(/\s+/g, '').replace(',', '.').replace(/(Ω|ohms?|F|H)$/i, '');
     let m = s.match(/^(\d+)([pnuµμmRrkKMG])(\d+)$/);
     if (m) return parseFloat(m[1] + '.' + m[3]) * 10 ** MULT[m[2]];
     m = s.match(/^(\d+\.?\d*|\.\d+)([pnuµμmRrkKMG]?)$/);
@@ -63,7 +63,6 @@ const Parts = (() => {
     ...R.map((n, i) => ({ num: nums ? nums.r(i) : String(L.length + R.length - i), n, x: w, y: i })),
   ];
   const mid = p => p.span / 2;
-  const bodyText = p => [{ k: 'ref', x: mid(p), y: 0, axis: 1 }, { k: 'val', x: mid(p), y: -.8, axis: 1 }];
   // row positions of a two-row part with p.n pins per row
   const rowNames = (p, s) => s.names || p.labels || [];
 
@@ -86,7 +85,7 @@ const Parts = (() => {
         if (s.style === 'fuse') b += rect('metal', x, y, .3, s.bw) + rect('metal', x + L - .3, y, .3, s.bw);
         return b;
       },
-      text: (p, s) => p.span < 2 ? [{ k: 'ref', x: 0, y: -.12, c: 'in' }, { k: 'val', x: 0, y: .18, c: 'tiny' }] : [{ k: 'ref', x: mid(p), y: 0, axis: 1 }, { k: 'val', x: mid(p), y: -s.bw / 2 - .4, axis: 1 }],
+      text: (p, s) => p.span < 2 ? [{ k: 'ref', x: 0, y: -.12, c: 'in' }, { k: 'val', x: 0, y: .18, c: 'tiny' }] : [{ k: 'ref', x: mid(p), y: s.style === 'res' ? -.78 : 0, axis: 1 }, { k: 'val', x: mid(p), y: s.style === 'res' ? .78 : -s.bw / 2 - .4, axis: 1 }],
     },
     disc: {
       pins: two,
@@ -266,7 +265,7 @@ const Parts = (() => {
     q7000: to92('2N7000', 'S G D', nchan + ' 60 V 200 mA', 'https://www.vishay.com/docs/70226/70226.pdf', { trap: 'sgd' }),
     bs170: to92('BS170', 'D G S', nchan + ' 60 V 500 mA', kicad.bipolar + 'bs170-d.pdf', { trap: 'dgs' }),
     bs270: to92('BS270', 'D G S', nchan + ' 60 V 400 mA', kicad.bipolar + 'bs270-d.pdf', { trap: 'dgs' }),
-    bs250: to92('BS250', 'D G S', pchan + ' 45 V 180 mA', 'https://www.vishay.com/docs/70209/70209.pdf'),
+    bs250: to92('BS250', 'D G S', pchan + ' 45 V 180 mA'),
     irlz44n: to220('IRLZ44N', 'G D S', nchan + ' 55 V 47 A', 'https://www.infineon.com/part/IRLZ44N'),
     irf540n: to220('IRF540N', 'G D S', nchan + ' 100 V 33 A', 'https://www.infineon.com/part/IRF540N'),
     tip120: to220('TIP120', 'B C E', 'NPN Darlington 60 V 5 A', kicad.bipolar + 'tip120-d.pdf'),

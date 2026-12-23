@@ -62,4 +62,4 @@ Look at `src/tools/led-resistor/` and copy it. The shared stylesheet `src/static
 - Third-party code is fine if it is small, vendored into the tool folder and has a permissive license noted in the file header.
 - No em-dashes, use " - ".
 
-Check with `python3 build.py --check`, then build and look at both `/cs/` and `/en/` pages. To build only your tool: `python3 build.py --only my-tool --out /tmp/tools`.
+Check with `python3 build.py --check`, then build and look at both `/cs/` and `/en/` pages. To build only your tool: `python3 build.py --only my-tool --out /tmp/tools`. Tests: `node --test tests/*.test.js`.

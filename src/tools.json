@@ -7,6 +7,11 @@
     "tags": ["qr", "payment"]
   },
   {
+    "slug": "perfboard",
+    "scripts": ["parts.js", "model.js", "kicad.js", "render.js", "io.js", "app.js"],
+    "tags": ["electronics", "pcb"]
+  },
+  {
     "slug": "resistor-color-code",
     "icon": "M2 12h4M18 12h4M6 8h12v8H6zM9 8v8M12 8v8M15 8v8",
     "tags": ["electronics", "passive"]

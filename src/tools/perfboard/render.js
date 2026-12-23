@@ -13,7 +13,7 @@ const Render = (() => {
 .pcb .gone{fill:none;stroke:#f1f5ef;stroke-width:.05;stroke-dasharray:.08 .08;opacity:.6}
 .pcb .ruler{font-size:.4px;fill:#8a8478}
 .pcb text{font-family:"Roboto Mono",Consolas,monospace;font-weight:500;text-anchor:middle;dominant-baseline:central;pointer-events:none}
-.pcb .t{fill:#f4f7f2;paint-order:stroke;stroke:rgba(0,0,0,.65);stroke-width:.07px;stroke-linejoin:round}
+.pcb .t{fill:#f4f7f2;paint-order:stroke;stroke:rgba(0,0,0,.8);stroke-width:.12px;stroke-linejoin:round}
 .pcb .t-dk{fill:#141414}.pcb .t-ref{font-weight:700}
 .pcb .trace{fill:none;stroke:#c3c9cc;stroke-width:.42;stroke-linecap:round;stroke-linejoin:round}.pcb .trace-hi{fill:none;stroke:#f7f9f9;stroke-width:.12;stroke-linecap:round;stroke-linejoin:round;opacity:.8}
 .pcb .wo{fill:none;stroke:rgba(0,0,0,.6);stroke-width:.34;stroke-linecap:round;stroke-linejoin:round}.pcb .wi{fill:none;stroke-width:.24;stroke-linecap:round;stroke-linejoin:round}.pcb .we{fill:#cdd2d4;stroke:rgba(0,0,0,.5);stroke-width:.04}

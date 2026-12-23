@@ -1,0 +1,5 @@
+<svg viewBox="0 0 320 140" aria-hidden="true">
+<path d="M40 30h96v80H40z"/><circle class="a" cx="66" cy="54" r="9"/><path d="M40 98l28-26 18 16 22-26 28 28"/>
+<path class="a" d="M150 70h26M168 62l8 8-8 8"/>
+<text x="190" y="50">{ 0x3C,</text><text x="190" y="68">  0x42,</text><text x="190" y="86">  0xA5,</text><text x="190" y="104">  0x81 };</text>
+</svg>

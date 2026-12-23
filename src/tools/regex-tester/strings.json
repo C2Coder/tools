@@ -1,0 +1,38 @@
+{
+  "cs": {
+    "name": "Regulární výrazy",
+    "card": "Test regexu se zvýrazněním shod, výpisem skupin a nahrazováním.",
+    "meta.title": "Regex tester - C2Coder Tools",
+    "meta.description": "Online tester regulárních výrazů (JavaScript): zvýraznění shod, skupiny včetně pojmenovaných, nahrazování a ochrana proti zacyklení. Běží v prohlížeči.",
+    "h1": "Tester regulárních výrazů",
+    "pattern": "Výraz (JavaScript)",
+    "fi": "bez ohledu na velikost",
+    "fm": "^ $ po řádcích",
+    "fs": ". i konec řádku",
+    "text": "Text",
+    "matches": "Zvýrazněné shody",
+    "replace": "Nahradit za",
+    "found": "Shody",
+    "js.none": "nic",
+    "js.empty": "prázdná",
+    "js.slow": "Výraz běží příliš dlouho, nejspíš kvůli vnořenému opakování jako (a+)+."
+  },
+  "en": {
+    "name": "Regex tester",
+    "card": "Test a regex with highlighted matches, group list and replacement.",
+    "meta.title": "Regex Tester - C2Coder Tools",
+    "meta.description": "Online regular expression tester (JavaScript): highlighted matches, groups including named ones, replacement and protection against endless patterns.",
+    "h1": "Regular expression tester",
+    "pattern": "Pattern (JavaScript)",
+    "fi": "ignore case",
+    "fm": "^ $ per line",
+    "fs": ". matches newline",
+    "text": "Text",
+    "matches": "Highlighted matches",
+    "replace": "Replace with",
+    "found": "Matches",
+    "js.none": "none",
+    "js.empty": "empty",
+    "js.slow": "The pattern runs too long, probably because of nested repetition like (a+)+."
+  }
+}

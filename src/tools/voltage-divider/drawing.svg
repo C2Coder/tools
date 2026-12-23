@@ -1,0 +1,6 @@
+<svg viewBox="0 0 320 140" aria-hidden="true">
+<circle cx="140" cy="14" r="4"/><path d="M140 18v10M140 60v22M140 114v10M128 124h24M133 129h14M137 134h6"/>
+<rect x="130" y="28" width="20" height="32" fill="var(--card)"/><rect x="130" y="82" width="20" height="32" fill="var(--card)"/>
+<path class="a" d="M140 71h60"/><circle class="a af" cx="140" cy="71" r="2.5"/><circle class="a" cx="204" cy="71" r="4"/>
+<text x="118" y="19" text-anchor="end">12 V</text><text x="118" y="49" text-anchor="end">R1</text><text x="118" y="103" text-anchor="end">R2</text><text x="216" y="75">3.3 V</text>
+</svg>

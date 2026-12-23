@@ -1,0 +1,6 @@
+<svg viewBox="0 0 320 140" aria-hidden="true">
+<path class="a af" d="M40 48h30v36H40zM70 48h30v36H70zM130 48h30v36h-30zM220 48h30v36h-30z"/>
+<path d="M40 48h240v36H40zM70 48v36M100 48v36M130 48v36M160 48v36M190 48v36M220 48v36M250 48v36M160 40v52"/>
+<text x="55" y="70" text-anchor="middle" style="fill:#141414">1</text><text x="85" y="70" text-anchor="middle" style="fill:#141414">1</text><text x="115" y="70" text-anchor="middle">0</text><text x="145" y="70" text-anchor="middle" style="fill:#141414">1</text><text x="175" y="70" text-anchor="middle">0</text><text x="205" y="70" text-anchor="middle">0</text><text x="235" y="70" text-anchor="middle" style="fill:#141414">1</text><text x="265" y="70" text-anchor="middle">0</text>
+<text x="100" y="112" text-anchor="middle">0xD2</text><text x="220" y="112" text-anchor="middle">210</text>
+</svg>

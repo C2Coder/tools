@@ -154,7 +154,7 @@ def cards(tools, common, lang, tool_strings):
         ext = bool(tool.get("url"))
         terms = " ".join([name, desc] + [common[lang].get("tag." + t, t) for t in tool.get("tags", [])]).lower()
         out.append(
-            f'<a class="card" href="{esc(href)}" data-q="{esc(terms)}">'
+            f'<a class="card" href="{esc(href)}" data-q="{esc(terms)}" data-tags="{esc(" ".join(tool.get("tags", [])))}">'
             f'<div class="draw">{drawing(tool)}</div>'
             f'<div><h3>{esc(name)}{" ↗" if ext else ""}</h3><p>{esc(desc)}</p></div></a>'
         )

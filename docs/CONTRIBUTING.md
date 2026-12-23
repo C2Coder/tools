@@ -18,7 +18,7 @@ src/tools/my-tool/
 ```
 
 - `icon` - SVG path data for a 24x24 stroke icon (shown on the landing page when there is no `drawing.svg`)
-- `tags` - used by the search on the landing page, keys from `src/strings.json` (`tag.<name>`), add new ones there in both languages
+- `tags` - `electronics` and `programming` are the filters on the landing page, all of them work in its search. Keys from `src/strings.json` (`tag.<name>`), add new ones there in both languages
 - `scripts` - optional, list of JS files to load in order, default `["app.js"]`
 - `drawing.svg` is stroked with ink by default, class `a` = orange stroke, `af` = orange fill, `<text>` is styled too
 - `host` - optional, the tool's own domain (`https://qr.c2coder.eu`), see `docs/README.md`
@@ -49,6 +49,9 @@ Look at `src/tools/led-resistor/` and copy it. The shared stylesheet `src/static
 - `readNum(input, {min, max})` - parse an input and mark it red when invalid
 - `seg(el, onChange)` - wire a segmented control
 - `saveHash(ids)` / `restoreHash(ids)` - keep the inputs in the URL so results can be shared
+- `parseHex(text)`, `hexBytes(bytes, sep)`, `escHtml(s)`, `download(name, data)`
+- `dropZone(el, onFile)` - file by click, drop or paste on a `<label class="drop">`
+- `<button data-copy="id">` copies the text or value of `#id`
 - `$`, `$$`, `LANG`
 
 ## Rules

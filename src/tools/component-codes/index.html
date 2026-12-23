@@ -1,0 +1,21 @@
+<div class="layout">
+  <div class="stack">
+    <section class="panel">
+      <div class="tabs" id="kind"><button type="button" data-v="res" class="on">{{k.res}}</button><button type="button" data-v="cap">{{k.cap}}</button><button type="button" data-v="tan">{{k.tan}}</button><button type="button" data-v="ind">{{k.ind}}</button><button type="button" data-v="tht">{{k.tht}}</button></div>
+      <fieldset>
+        <label class="f" id="l_code"><span>{{code}}</span><input id="code" autocomplete="off" spellcheck="false" autocapitalize="off"></label>
+        <div class="f" id="l_part" hidden><span>{{part}}</span><div class="seg full" id="part"><button type="button" data-v="r4" class="on">R 4</button><button type="button" data-v="r5">R 5</button><button type="button" data-v="l4">L 4</button></div></div>
+        <label class="f"><span>{{value}}</span><span class="num"><input id="val" inputmode="decimal" autocomplete="off"><i id="unit">Ω</i></span></label>
+      </fieldset>
+      <div class="err" id="err" hidden></div>
+    </section>
+    <div class="sheet"><svg id="pic" viewBox="0 0 320 110" aria-hidden="true"></svg></div>
+    <section class="panel" id="p_bands" hidden><div id="bands"></div></section>
+    <section class="panel" id="p_codes"><h2>{{same}}</h2><dl class="rows" id="codes"></dl></section>
+  </div>
+  <section class="panel sticky">
+    <h2 id="o_kind"></h2>
+    <div class="result"><div class="big" id="o_val">–</div><div class="hint" id="o_sys"></div></div>
+    <dl class="rows" id="info"></dl>
+  </section>
+</div>

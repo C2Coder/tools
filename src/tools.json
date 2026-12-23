@@ -30,5 +30,62 @@
     "slug": "crystal-capacitors",
     "icon": "M9 6v12M15 6v12M10.5 8h3v8h-3zM2 12h7M15 12h7M5 12v5M19 12v5M3 17h4M17 17h4",
     "tags": ["electronics", "mcu", "passive"]
+  },
+  {
+    "slug": "component-codes",
+    "tags": ["electronics", "passive"]
+  },
+  {
+    "slug": "voltage-divider",
+    "tags": ["electronics", "passive"]
+  },
+  {
+    "slug": "battery-life",
+    "tags": ["electronics", "mcu"]
+  },
+  {
+    "slug": "image-to-c-array",
+    "scripts": ["convert.js", "app.js"],
+    "tags": ["electronics", "programming", "mcu"]
+  },
+  {
+    "slug": "serial-terminal",
+    "tags": ["electronics", "programming", "mcu"]
+  },
+  {
+    "slug": "number-bases",
+    "tags": ["programming", "mcu"]
+  },
+  {
+    "slug": "hash",
+    "scripts": ["hash.js", "app.js"],
+    "tags": ["programming"]
+  },
+  {
+    "slug": "crc",
+    "scripts": ["crc.js", "app.js"],
+    "tags": ["programming", "mcu"]
+  },
+  {
+    "slug": "encoder",
+    "tags": ["programming"]
+  },
+  {
+    "slug": "unix-time",
+    "tags": ["programming"]
+  },
+  {
+    "slug": "text-diff",
+    "scripts": ["diff.js", "app.js"],
+    "tags": ["programming"]
+  },
+  {
+    "slug": "json-formatter",
+    "scripts": ["json.js", "app.js"],
+    "tags": ["programming"]
+  },
+  {
+    "slug": "regex-tester",
+    "tags": ["programming"]
   }
 ]

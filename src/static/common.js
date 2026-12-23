@@ -154,3 +154,44 @@ function restoreHash(fields) {
   }
   return p;
 }
+
+// ---- text and files ---------------------------------------------------------
+
+const escHtml = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const hexBytes = (bytes, sep = '') => Array.from(bytes, b => b.toString(16).padStart(2, '0')).join(sep);
+
+// "48 65 6c", "0x48, 0x65" or "48656c" -> Uint8Array, null when it is not hex.
+function parseHex(str) {
+  const parts = str.replace(/0x/gi, ' ').split(/[\s,;:{}]+/).filter(Boolean).map(p => (p.length === 1 ? '0' + p : p));
+  if (parts.some(p => /[^0-9a-f]/i.test(p) || p.length % 2)) return null;
+  return Uint8Array.from(parts.join('').match(/../g) || [], h => parseInt(h, 16));
+}
+
+// <button data-copy="id"> copies the text or value of #id.
+document.addEventListener('click', async e => {
+  const b = e.target.closest('[data-copy]');
+  if (!b) return;
+  const el = document.getElementById(b.dataset.copy);
+  try { await navigator.clipboard.writeText(el.value ?? el.textContent); } catch { return; }
+  b.classList.add('done');
+  setTimeout(() => b.classList.remove('done'), 900);
+});
+
+// Save text or bytes as a file.
+function download(name, data, type = 'text/plain') {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([data], { type }));
+  a.download = name;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
+// <label class="drop"> with a file input inside: click, drop or paste a file -> onFile(file).
+function dropZone(el, onFile) {
+  const input = el.querySelector('input[type=file]');
+  input.addEventListener('change', () => { if (input.files[0]) onFile(input.files[0]); input.value = ''; });
+  el.addEventListener('dragover', e => { e.preventDefault(); el.classList.add('over'); });
+  el.addEventListener('dragleave', () => el.classList.remove('over'));
+  el.addEventListener('drop', e => { e.preventDefault(); el.classList.remove('over'); if (e.dataTransfer.files[0]) onFile(e.dataTransfer.files[0]); });
+  document.addEventListener('paste', e => { const f = e.clipboardData.files[0]; if (f && el.offsetParent) { e.preventDefault(); onFile(f); } });
+}

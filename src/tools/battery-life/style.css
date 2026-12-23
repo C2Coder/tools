@@ -1,0 +1,5 @@
+.phase { display: grid; grid-template-columns: 1fr 1fr 1fr 80px 42px; gap: 10px; align-items: end; margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--line); }
+.phase .btn { height: 42px; padding: 0; font-size: 18px; }
+.sh { display: grid; grid-template-columns: 1fr auto; font: 13px var(--mono); margin-top: 14px; gap: 5px 10px; }
+.sh i { grid-column: 1 / -1; height: 8px; min-width: 1px; background: var(--accent); border: 1px solid var(--ink); }
+@media (max-width: 560px) { .phase { grid-template-columns: 1fr 1fr; } .phase label:nth-child(4) { grid-column: 1; } }

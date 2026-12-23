@@ -1,0 +1,17 @@
+<div class="layout even">
+  <section class="panel">
+    <div class="head"><h2>{{input}}</h2></div>
+    <textarea class="code tall" id="in" spellcheck="false" wrap="off" aria-label="{{input}}"></textarea>
+    <div class="err" id="err" hidden></div>
+    <label class="chk" style="margin-top:14px"><input type="checkbox" id="len">{{lenient}}</label>
+  </section>
+  <section class="panel">
+    <div class="head"><h2>{{output}}</h2><button type="button" class="btn sm" data-copy="out">{{c.copy}}</button></div>
+    <textarea class="code tall" id="out" readonly spellcheck="false" wrap="off" aria-label="{{output}}"></textarea>
+    <div class="chips" style="margin-top:14px">
+      <div class="seg" id="ind"><button type="button" data-v="2" class="on">2</button><button type="button" data-v="4">4</button><button type="button" data-v="tab">Tab</button><button type="button" data-v="min">{{min}}</button></div>
+      <label class="chk"><input type="checkbox" id="sort">{{sort}}</label>
+    </div>
+    <p class="note" id="info"></p>
+  </section>
+</div>

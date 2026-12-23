@@ -1,0 +1,12 @@
+textarea.bad { border-color: var(--bad); }
+#out th { width: 1%; white-space: nowrap; }
+#out td { overflow-wrap: anywhere; }
+#out td:last-child { width: 1%; }
+#out tr.on { background: none; color: var(--good); }
+#out tr.on th { color: var(--good); }
+#out tr.on td:first-of-type { font-weight: 700; }
+@media (max-width: 560px) {
+  #out tr { display: grid; grid-template-columns: 1fr auto; padding: 8px 0; border-bottom: 1px dashed var(--line); }
+  #out th, #out td { border: 0; padding: 2px 0; width: auto !important; }
+  #out td:first-of-type { grid-row: 2; grid-column: 1 / -1; }
+}

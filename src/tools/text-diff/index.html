@@ -1,0 +1,19 @@
+<div class="wrap stack">
+  <section class="panel">
+    <fieldset>
+      <label class="f"><span>{{old}}</span><textarea class="code" id="a" spellcheck="false" wrap="off"></textarea></label>
+      <label class="f"><span>{{new}}</span><textarea class="code" id="b" spellcheck="false" wrap="off"></textarea></label>
+    </fieldset>
+    <div class="chips" style="margin-top:14px">
+      <label class="chk"><input type="checkbox" id="ws">{{ws}}</label>
+      <label class="chk"><input type="checkbox" id="ci">{{ci}}</label>
+      <label class="chk"><input type="checkbox" id="only" checked>{{only}}</label>
+      <button type="button" class="btn sm" id="swap">{{swap}}</button>
+    </div>
+  </section>
+  <section class="panel">
+    <div class="head"><h2 id="sum"></h2><button type="button" class="btn sm" data-copy="patch">{{patch}}</button></div>
+    <div class="scroll"><table id="out"></table></div>
+    <pre id="patch" hidden></pre>
+  </section>
+</div>

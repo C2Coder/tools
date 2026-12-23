@@ -220,3 +220,27 @@ input[type=range]::-moz-range-thumb { width: 8px; height: 16px; background: var(
 .sw b { font: 500 11px var(--mono); color: var(--mute); }
 .sw button.on b { color: var(--paper); }
 .bandrow + .bandrow { margin-top: 16px; }
+
+/* text, code and files */
+.code { font: 13px/1.55 var(--mono); tab-size: 4; }
+textarea.code { display: block; min-height: 160px; resize: vertical; }
+pre.code { margin: 0; padding: 10px 12px; background: var(--field); border: 1px solid var(--line); overflow: auto; max-height: 420px; }
+.head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+.head h2 { margin: 0; }
+.chips .seg button { padding-inline: 11px; }
+.btn { white-space: nowrap; }
+.btn.sm { padding: 4px 9px; font-size: 12px; }
+.btn.done { background: var(--good); border-color: var(--good); color: var(--paper); }
+.drop { display: grid; place-items: center; min-height: 110px; padding: 16px; border: 1px dashed var(--ink); background: var(--field); text-align: center; font: 500 13px var(--mono); cursor: pointer; overflow-wrap: anywhere; }
+.drop:hover, .drop.over { border-color: var(--accent); color: var(--accent-text); }
+.drop:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+.drop input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.tbl { width: 100%; border-collapse: collapse; font: 13px var(--mono); }
+.tbl th { text-align: left; font-weight: 500; color: var(--mute); }
+.tbl th, .tbl td { padding: 7px 8px; border-bottom: 1px dashed var(--line); }
+.tbl tr.pick { cursor: pointer; }
+.tbl tr.pick:hover { background: var(--line2); }
+.tbl tr.on { background: var(--ink); color: var(--paper); }
+.scroll { overflow-x: auto; }
+.chips { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.home-tags { flex: none; }

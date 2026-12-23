@@ -1,0 +1,11 @@
+#bits { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
+.byte { display: grid; grid-template-columns: repeat(8, 1fr); border: 1px solid var(--ink); }
+.byte button { border: 0; padding: 7px 0 4px; background: var(--field); cursor: pointer; font-family: var(--mono); line-height: 1.2; }
+.byte button + button { border-left: 1px solid var(--line); }
+.byte button:nth-child(5) { border-left-color: var(--ink); }
+.byte b { display: block; font-weight: 500; font-size: 16px; }
+.byte small { font-size: 10px; color: var(--mute); }
+.byte button:hover { background: var(--line2); }
+.byte button.on { background: var(--accent); color: var(--accent-ink); }
+.byte button.on small { color: inherit; }
+#o_u, #o_s, #o_be, #o_le { overflow-wrap: anywhere; }

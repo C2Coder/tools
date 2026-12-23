@@ -1,0 +1,7 @@
+<svg viewBox="0 0 320 140" aria-hidden="true">
+<path d="M66 56h34v28H66zM100 56h34v28h-34zM170 56h34v28h-34zM204 56h34v28h-34z"/>
+<circle class="a" cx="152" cy="70" r="9"/><path class="a" d="M143 70h18M152 61v18"/>
+<path d="M134 70h9M161 70h9M238 70h42M66 70H40V26h112v35"/>
+<path d="M40 70v38h218V70"/><circle cx="258" cy="70" r="2.5" fill="var(--ink)"/>
+<text x="83" y="74" text-anchor="middle">x³</text><text x="117" y="74" text-anchor="middle">x²</text><text x="187" y="74" text-anchor="middle">x</text><text x="221" y="74" text-anchor="middle">1</text>
+</svg>

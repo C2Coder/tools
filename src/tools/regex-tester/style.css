@@ -1,0 +1,9 @@
+.num i:first-child { border-left: 0; border-right: 1px solid var(--line); }
+#hl, #res { white-space: pre-wrap; overflow-wrap: anywhere; min-height: 44px; }
+#hl mark { background: var(--accent); color: var(--accent-ink); }
+#hl mark.odd { background: #ffb08f; }
+#hl mark:empty { border-left: 2px solid var(--accent); background: none; }
+.list { max-height: 60vh; overflow: auto; }
+.list dd { overflow-wrap: anywhere; }
+.list i { color: var(--mute); font-style: normal; }
+.list .rows + .rows { margin-top: 14px; }

@@ -1,0 +1,13 @@
+<div class="layout even">
+  <section class="panel">
+    <fieldset>
+      <label class="f full"><span>{{input}}</span><select id="fmt">
+        <option value="text">Text (UTF-8)</option><option value="hex">Hex / {{carr}}</option><option value="b64">Base64 / Base64url</option><option value="url">URL (%20)</option><option value="dec">{{dec}}</option><option value="bin">{{bin}}</option><option value="html">HTML (&amp;amp;)</option></select></label>
+      <label class="f full"><textarea class="code" id="in" spellcheck="false" aria-label="{{input}}" style="min-height:260px"></textarea></label>
+    </fieldset>
+    <div class="err" id="err" hidden></div>
+    <div class="btns" style="margin-top:14px"><label class="btn filebtn"><input type="file" id="file" class="sr-only">{{file}}</label><button type="button" class="btn" id="save">{{save}}</button></div>
+    <p class="note" id="info"></p>
+  </section>
+  <section class="panel" id="outs"></section>
+</div>

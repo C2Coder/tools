@@ -1,0 +1,35 @@
+<div class="layout">
+  <div class="stack">
+    <section class="panel">
+      <label class="drop" id="drop"><input type="file" accept="image/*"><span id="fname">{{drop}}</span></label>
+      <fieldset style="margin-top:16px">
+        <label class="f"><span>{{display}}</span><select id="disp">
+          <option value="">{{custom}}</option><option value="128,64,bw,v" selected>OLED 128×64 (SSD1306)</option><option value="128,32,bw,v">OLED 128×32 (SSD1306)</option><option value="84,48,bw,v">Nokia 5110 84×48</option><option value="200,200,bw,h">e-paper 1.54" 200×200</option><option value="250,122,bw,h">e-paper 2.13" 250×122</option><option value="296,128,bwr,h">e-paper 2.9" 296×128</option><option value="400,300,bwr,h">e-paper 4.2" 400×300</option><option value="800,480,bw,h">e-paper 7.5" 800×480</option><option value="240,240,565,h">TFT 240×240</option><option value="320,240,565,h">TFT 320×240</option></select></label>
+        <div class="f"><span>{{size}}</span><div class="wh"><input id="w" value="128" inputmode="numeric" aria-label="{{width}}">×<input id="h" value="64" inputmode="numeric" aria-label="{{height}}"></div></div>
+        <label class="f"><span>{{colors}}</span><select id="pal"><option value="bw">{{p.bw}}</option><option value="bwr">{{p.bwr}}</option><option value="gray4">{{p.g4}}</option><option value="gray16">{{p.g16}}</option><option value="565">RGB565</option></select></label>
+        <label class="f" id="l_ord"><span>{{order}}</span><select id="ord"><option value="h">{{o.h}}</option><option value="l">{{o.l}}</option><option value="v" selected>{{o.v}}</option></select></label>
+        <label class="f" id="l_end" hidden><span>{{endian}}</span><select id="end"><option value="b">big endian</option><option value="l">little endian (uint16_t)</option></select></label>
+        <label class="f"><span>{{fit}}</span><select id="fit"><option value="contain">{{f.contain}}</option><option value="cover">{{f.cover}}</option><option value="fill">{{f.fill}}</option></select></label>
+        <label class="f" id="l_dit"><span>{{dither}}</span><select id="dit"><option value="none">{{d.none}}</option><option value="floyd" selected>Floyd-Steinberg</option><option value="atkinson">Atkinson</option><option value="bayer">{{d.bayer}}</option></select></label>
+        <label class="f" id="l_th"><span>{{threshold}} <output id="v_th"></output></span><input type="range" id="th" min="1" max="254" value="128"></label>
+        <label class="f"><span>{{contrast}} <output id="v_con"></output></span><input type="range" id="con" min="-100" max="100" value="0"></label>
+        <div class="full chips">
+          <div class="seg" id="rot"><button type="button" data-v="0" class="on">0°</button><button type="button" data-v="1">90°</button><button type="button" data-v="2">180°</button><button type="button" data-v="3">270°</button></div>
+          <label class="chk"><input type="checkbox" id="inv">{{invert}}</label>
+          <label class="chk"><input type="checkbox" id="bg">{{black}}</label>
+        </div>
+      </fieldset>
+    </section>
+  </div>
+  <div class="stack">
+    <div class="sheet prev"><canvas id="cv" width="128" height="64"></canvas></div>
+    <section class="panel">
+      <fieldset>
+        <label class="f"><span>{{var}}</span><input id="name" value="image" autocomplete="off" spellcheck="false"></label>
+        <div class="f"><span>{{lang}}</span><div class="seg full" id="lng"><button type="button" data-v="c" class="on">C</button><button type="button" data-v="ino">Arduino</button><button type="button" data-v="py">Python</button></div></div>
+      </fieldset>
+      <pre class="code" id="code" style="margin-top:16px"></pre>
+      <div class="btns" style="margin-top:12px"><button type="button" class="btn" data-copy="code">{{c.copy}}</button><button type="button" class="btn" id="save">{{save}}</button><span class="mono size" id="info"></span></div>
+    </section>
+  </div>
+</div>

@@ -1,0 +1,38 @@
+<div class="layout">
+  <div class="stack">
+    <section class="panel">
+      <div class="tabs" id="mode"><button type="button" data-v="hex" class="on">Hex</button><button type="button" data-v="text">{{text}}</button></div>
+      <textarea class="code" id="in" spellcheck="false" aria-label="{{data}}" style="min-height:90px">01 03 00 00 00 0A</textarea>
+      <fieldset style="margin-top:16px">
+        <label class="f full"><span>{{preset}}</span><select id="preset"></select></label>
+        <label class="f"><span>{{width}}</span><input id="width" inputmode="numeric" autocomplete="off"></label>
+        <label class="f"><span>{{poly}}</span><span class="num"><input id="poly" autocomplete="off" spellcheck="false"><i>hex</i></span></label>
+        <label class="f"><span>{{init}}</span><span class="num"><input id="init" autocomplete="off" spellcheck="false"><i>hex</i></span></label>
+        <label class="f"><span>{{xorout}}</span><span class="num"><input id="xorout" autocomplete="off" spellcheck="false"><i>hex</i></span></label>
+        <label class="chk"><input type="checkbox" id="refin">{{refin}}</label>
+        <label class="chk"><input type="checkbox" id="refout">{{refout}}</label>
+      </fieldset>
+    </section>
+    <section class="panel">
+      <div class="head"><h2>{{code}}</h2><div class="btns"><div class="seg" id="kind"><button type="button" data-v="" class="on">{{bitwise}}</button><button type="button" data-v="1">{{table}}</button></div><button type="button" class="btn" data-copy="code" id="cp">{{c.copy}}</button></div></div>
+      <pre class="code" id="code"></pre>
+    </section>
+  </div>
+  <div class="stack">
+    <section class="panel sticky">
+      <h2 id="o_name"></h2>
+      <div class="result"><div class="big" id="o_crc">–</div><div class="hint" id="o_hint"></div></div>
+      <dl class="rows">
+        <dt>big endian</dt><dd id="o_be"></dd>
+        <dt>little endian</dt><dd id="o_le"></dd>
+        <dt>{{bin}}</dt><dd id="o_bin"></dd>
+      </dl>
+      <div class="err" id="err" hidden></div>
+    </section>
+    <section class="panel">
+      <label class="f"><span>{{find}}</span><span class="num"><input id="find" autocomplete="off" spellcheck="false"><i>hex</i></span></label>
+      <div class="err" id="none" hidden>{{none}}</div>
+      <table class="tbl" id="all" style="margin-top:12px"></table>
+    </section>
+  </div>
+</div>

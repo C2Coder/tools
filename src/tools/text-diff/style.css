@@ -1,0 +1,10 @@
+#a, #b { min-height: 260px; }
+#out { width: 100%; border-collapse: collapse; font: 13px/1.55 var(--mono); tab-size: 4; }
+#out td { padding: 0 8px; white-space: pre; }
+#out td:nth-child(-n+2) { width: 1%; text-align: right; color: var(--mute); border-right: 1px solid var(--line); user-select: none; }
+#out td:nth-child(3) { width: 1%; padding-right: 0; user-select: none; }
+#out .del { background: color-mix(in srgb, var(--bad) 13%, transparent); }
+#out .add { background: color-mix(in srgb, var(--good) 15%, transparent); }
+#out mark { color: inherit; background: color-mix(in srgb, var(--bad) 35%, transparent); }
+#out .add mark { background: color-mix(in srgb, var(--good) 40%, transparent); }
+#out .gap td { text-align: left; color: var(--mute); border: 0; background: var(--line2); }

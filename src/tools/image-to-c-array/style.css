@@ -1,0 +1,5 @@
+.wh { display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px; align-items: center; }
+.prev { display: grid; place-items: center; }
+#cv { max-width: 100%; image-rendering: pixelated; outline: 1px solid var(--ink); }
+.size { align-self: center; color: var(--mute); }
+#code { max-height: 320px; }

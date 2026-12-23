@@ -1,0 +1,34 @@
+{
+  "cs": {
+    "name": "Unix čas",
+    "card": "Unix timestamp na datum a zpět v libovolném časovém pásmu, sekundy, milisekundy i mikrosekundy.",
+    "meta.title": "Unix timestamp na datum a zpět - C2Coder Tools",
+    "meta.description": "Převod Unix timestampu na datum a zpět. Sekundy, milisekundy a mikrosekundy, všechna časová pásma, ISO 8601, číslo týdne a den v roce.",
+    "h1": "Převodník Unix času",
+    "stamp": "Timestamp",
+    "unit": "Jednotka",
+    "date": "Datum a čas",
+    "zone": "Časové pásmo",
+    "now": "Teď",
+    "day": "Den",
+    "week": "Týden",
+    "yday": "Den v roce",
+    "y2038": "Nevejde se do 32bitového signed time_t (problém roku 2038)."
+  },
+  "en": {
+    "name": "Unix time",
+    "card": "Unix timestamp to date and back in any time zone, in seconds, milliseconds or microseconds.",
+    "meta.title": "Unix Timestamp Converter - C2Coder Tools",
+    "meta.description": "Convert a Unix timestamp to a date and back. Seconds, milliseconds and microseconds, all time zones, ISO 8601, week number and day of the year.",
+    "h1": "Unix time converter",
+    "stamp": "Timestamp",
+    "unit": "Unit",
+    "date": "Date and time",
+    "zone": "Time zone",
+    "now": "Now",
+    "day": "Day",
+    "week": "Week",
+    "yday": "Day of the year",
+    "y2038": "Does not fit in a 32-bit signed time_t (year 2038 problem)."
+  }
+}

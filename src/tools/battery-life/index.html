@@ -1,0 +1,31 @@
+<div class="layout">
+  <div class="stack">
+    <section class="panel">
+      <h2>{{battery}}</h2>
+      <fieldset>
+        <label class="f"><span>{{type}}</span><select id="bat">
+          <option value="">{{custom}}</option><option value="225,1">CR2032</option><option value="620,1">CR2450</option><option value="1500,1">CR123A</option><option value="1100,3">AAA {{alk}}</option><option value="2500,3">AA {{alk}}</option><option value="2000,15">AA NiMH</option><option value="2600,1">ER14505 Li-SOCl2</option><option value="3000,30" selected>18650 Li-ion</option></select></label>
+        <label class="f"><span>{{cap}}</span><span class="num"><input id="cap" value="3000" inputmode="decimal"><i>mAh</i></span></label>
+        <label class="f"><span>{{usable}}</span><span class="num"><input id="use" value="85" inputmode="decimal"><i>%</i></span></label>
+        <label class="f"><span>{{self}}</span><span class="num"><input id="self" value="30" inputmode="decimal"><i>{{pyear}}</i></span></label>
+      </fieldset>
+    </section>
+    <section class="panel">
+      <h2>{{consumption}}</h2>
+      <fieldset><label class="f"><span>{{sleep}}</span><span class="num"><input id="sleep" value="10u" inputmode="decimal"><i>A</i></span></label></fieldset>
+      <div id="phases"></div>
+      <button type="button" class="btn" id="add" style="margin-top:16px">{{add}}</button>
+    </section>
+  </div>
+  <section class="panel sticky">
+    <h2>{{result}}</h2>
+    <div class="result"><div class="big" id="o_life">–</div><div class="hint" id="o_days"></div></div>
+    <dl class="rows">
+      <dt>{{avg}}</dt><dd id="o_avg"></dd>
+      <dt>{{daily}}</dt><dd id="o_day"></dd>
+      <dt>{{active}}</dt><dd id="o_duty"></dd>
+    </dl>
+    <div class="err" id="err" hidden></div>
+    <div id="share"></div>
+  </section>
+</div>

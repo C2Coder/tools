@@ -1,0 +1,26 @@
+<div class="layout">
+  <section class="panel">
+    <fieldset>
+      <label class="f"><span>{{stamp}}</span><span class="num"><input id="ts" inputmode="numeric" autocomplete="off"><i id="unit">s</i></span></label>
+      <div class="f"><span>{{unit}}</span><div class="seg full" id="u"><button type="button" data-v="" class="on">auto</button><button type="button" data-v="1">s</button><button type="button" data-v="1000">ms</button><button type="button" data-v="1000000">µs</button></div></div>
+      <label class="f"><span>{{date}}</span><input id="date" autocomplete="off" spellcheck="false" placeholder="2026-01-31 12:00:00"></label>
+      <label class="f"><span>{{zone}}</span><select id="tz"></select></label>
+      <div class="full btns"><button type="button" class="btn" id="now">{{now}}</button><span class="mono clock" id="clock"></span></div>
+    </fieldset>
+  </section>
+  <section class="panel sticky">
+    <h2 id="r_tz"></h2>
+    <div class="result"><div class="big" id="r_date">–</div><div class="hint" id="r_rel"></div></div>
+    <dl class="rows">
+      <dt>s</dt><dd id="o_s"></dd>
+      <dt>ms</dt><dd id="o_ms"></dd>
+      <dt>hex</dt><dd id="o_hex"></dd>
+      <dt>UTC</dt><dd id="o_utc"></dd>
+      <dt>ISO 8601</dt><dd id="o_iso"></dd>
+      <dt>{{day}}</dt><dd id="o_day"></dd>
+      <dt>{{week}}</dt><dd id="o_week"></dd>
+      <dt>{{yday}}</dt><dd id="o_yday"></dd>
+    </dl>
+    <div class="warn" id="y38" hidden>{{y2038}}</div>
+  </section>
+</div>

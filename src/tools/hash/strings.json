@@ -1,0 +1,32 @@
+{
+  "cs": {
+    "name": "Hash a kontrolní součet",
+    "card": "MD5, SHA-1, SHA-256, SHA-512, CRC-32 a HMAC z textu nebo souboru, s porovnáním.",
+    "meta.title": "MD5, SHA-256 a HMAC online - C2Coder Tools",
+    "meta.description": "Výpočet MD5, SHA-1, SHA-256, SHA-384, SHA-512, CRC-32 a HMAC z textu i velkých souborů přímo v prohlížeči. Porovnání s očekávaným kontrolním součtem.",
+    "h1": "Kalkulačka hashů a kontrolních součtů",
+    "text": "Text",
+    "file": "Soubor",
+    "drop": "Vyberte nebo přetáhněte soubor",
+    "key": "Klíč pro HMAC (nepovinný)",
+    "expected": "Porovnat s",
+    "js.copy": "Kopírovat",
+    "js.match": "Shoduje se: {n}",
+    "js.nomatch": "Neshoduje se s žádným součtem."
+  },
+  "en": {
+    "name": "Hash and checksum",
+    "card": "MD5, SHA-1, SHA-256, SHA-512, CRC-32 and HMAC of text or a file, with comparison.",
+    "meta.title": "MD5, SHA-256 and HMAC Online - C2Coder Tools",
+    "meta.description": "Calculate MD5, SHA-1, SHA-256, SHA-384, SHA-512, CRC-32 and HMAC of text or large files right in the browser. Compare with an expected checksum.",
+    "h1": "Hash and checksum calculator",
+    "text": "Text",
+    "file": "File",
+    "drop": "Choose or drop a file",
+    "key": "HMAC key (optional)",
+    "expected": "Compare with",
+    "js.copy": "Copy",
+    "js.match": "Match: {n}",
+    "js.nomatch": "Does not match any of the checksums."
+  }
+}

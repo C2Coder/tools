@@ -1,0 +1,7 @@
+.layout.even { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+@media (max-width: 920px) { .layout.even { grid-template-columns: minmax(0, 1fr); } }
+.out + .out { margin-top: 16px; }
+.out .head { margin-bottom: 6px; }
+.out pre { max-height: 130px; min-height: 40px; white-space: pre-wrap; overflow-wrap: anywhere; }
+#o_carr { white-space: pre; }
+.filebtn:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }

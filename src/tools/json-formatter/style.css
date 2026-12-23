@@ -1,0 +1,6 @@
+.layout.even { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+@media (max-width: 920px) { .layout.even { grid-template-columns: minmax(0, 1fr); } }
+textarea.tall { min-height: 460px; }
+.head { min-height: 30px; }
+#go { text-decoration: underline; font-weight: 700; }
+@media (max-width: 920px) { textarea.tall { min-height: 260px; } }

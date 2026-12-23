@@ -1,5 +1,7 @@
 <div class="wrap">
-  <div class="filter"><input type="text" id="q" placeholder="{{home.search}}" aria-label="{{home.search}}" autocomplete="off"></div>
+  <div class="filter chips"><input type="text" id="q" placeholder="{{home.search}}" aria-label="{{home.search}}" autocomplete="off">
+    <div class="seg home-tags" id="tag"><button type="button" data-v="" class="on">{{home.all}}</button><button type="button" data-v="electronics">{{home.electronics}}</button><button type="button" data-v="programming">{{home.programming}}</button></div>
+  </div>
   <div class="cards" id="cards">
 {{cards}}
   </div>

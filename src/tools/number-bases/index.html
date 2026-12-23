@@ -1,0 +1,39 @@
+<div class="layout">
+  <div class="stack">
+    <section class="panel">
+      <fieldset>
+        <div class="f"><span>{{width}}</span><div class="seg full" id="w"><button type="button" data-v="8">8</button><button type="button" data-v="16">16</button><button type="button" data-v="32" class="on">32</button><button type="button" data-v="64">64</button></div></div>
+        <div class="f"><span>{{type}}</span><div class="seg full" id="sg"><button type="button" data-v="u" class="on">unsigned</button><button type="button" data-v="s">signed</button></div></div>
+        <label class="f"><span>{{dec}}</span><span class="num"><input id="dec" autocomplete="off" spellcheck="false"><i>10</i></span></label>
+        <label class="f"><span>{{hex}}</span><span class="num"><input id="hex" autocomplete="off" spellcheck="false"><i>16</i></span></label>
+        <label class="f full"><span>{{bin}}</span><span class="num"><input id="bin" autocomplete="off" spellcheck="false"><i>2</i></span></label>
+        <label class="f"><span>{{oct}}</span><span class="num"><input id="oct" autocomplete="off" spellcheck="false"><i>8</i></span></label>
+      </fieldset>
+      <div class="err" id="err" hidden></div>
+    </section>
+    <section class="panel"><h2>{{bits}}</h2><div id="bits"></div></section>
+    <section class="panel">
+      <h2>{{ops}}</h2>
+      <fieldset>
+        <label class="f"><span>{{operand}}</span><span class="num"><input id="b" value="0xFF" autocomplete="off" spellcheck="false"><i>B</i></span></label>
+        <div class="f full"><div class="btns" id="ops">
+          <button type="button" class="btn" data-op="and">AND</button><button type="button" class="btn" data-op="or">OR</button><button type="button" class="btn" data-op="xor">XOR</button><button type="button" class="btn" data-op="clr">AND NOT</button><button type="button" class="btn" data-op="add">+ B</button><button type="button" class="btn" data-op="sub">- B</button>
+          <button type="button" class="btn" data-op="not">NOT</button><button type="button" class="btn" data-op="shl">&lt;&lt; 1</button><button type="button" class="btn" data-op="shr">&gt;&gt; 1</button><button type="button" class="btn" data-op="swap">{{swap}}</button><button type="button" class="btn" data-op="rev">{{rev}}</button>
+        </div></div>
+      </fieldset>
+    </section>
+  </div>
+  <section class="panel sticky">
+    <h2>{{result}}</h2>
+    <div class="result"><div class="big" id="r_hex">0x0</div><div class="hint" id="r_dec"></div></div>
+    <dl class="rows">
+      <dt>unsigned</dt><dd id="o_u"></dd>
+      <dt>signed</dt><dd id="o_s"></dd>
+      <dt>big endian</dt><dd id="o_be"></dd>
+      <dt>little endian</dt><dd id="o_le"></dd>
+      <dt>ASCII</dt><dd id="o_a"></dd>
+      <dt>{{ones}}</dt><dd id="o_ones"></dd>
+      <dt>{{msb}}</dt><dd id="o_msb"></dd>
+    </dl>
+  </section>
+</div>

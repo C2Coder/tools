@@ -1,0 +1,37 @@
+<div class="layout">
+  <div class="stack">
+    <section class="panel">
+      <div class="tabs" id="mode"><button type="button" data-v="find" class="on">{{m.find}}</button><button type="button" data-v="calc">{{m.calc}}</button><button type="button" data-v="fb">{{m.fb}}</button></div>
+      <fieldset>
+        <label class="f" data-m="fb"><span>{{chip}}</span><select id="chip">
+          <option value="">{{custom}}</option><option value="1.25,50u,out">LM317</option><option value="1.25,60u,out">LM1117 / AMS1117-ADJ</option><option value="1.23,0">LM2596-ADJ</option><option value="0.8,0">MP1584</option><option value="0.925,0">MP2307</option><option value="1.25,0">XL4015 / XL6009</option><option value="0.6,0">MT3608</option><option value="0.8,0">TPS54331</option></select></label>
+        <label class="f" data-m="fb"><span>Vref</span><span class="num"><input id="vref" value="1.25" inputmode="decimal"><i>V</i></span></label>
+        <label class="f" data-m="fb"><span>{{ref}}</span><select id="ref"><option value="gnd">FB - GND</option><option value="out">OUT - ADJ (LM317)</option></select></label>
+        <label class="f" data-m="fb"><span>{{iadj}}</span><span class="num"><input id="iadj" value="0" inputmode="decimal"><i>A</i></span></label>
+        <label class="f" data-m="find calc"><span>{{vin}}</span><span class="num"><input id="vin" value="12" inputmode="decimal"><i>V</i></span></label>
+        <label class="f" data-m="find fb"><span>{{vout}}</span><span class="num"><input id="vout" value="3.3" inputmode="decimal"><i>V</i></span></label>
+        <label class="f" data-m="calc"><span>R1</span><span class="num"><input id="r1" value="27k" inputmode="decimal"><i>Ω</i></span></label>
+        <label class="f" data-m="calc"><span>R2</span><span class="num"><input id="r2" value="10k" inputmode="decimal"><i>Ω</i></span></label>
+        <label class="f" data-m="find calc"><span>{{load}}</span><span class="num"><input id="rl" value="" placeholder="∞" inputmode="decimal"><i>Ω</i></span></label>
+        <label class="f" data-m="find fb"><span>{{min}}</span><span class="num"><input id="rmin" value="10k" inputmode="decimal"><i>Ω</i></span></label>
+        <label class="f" data-m="find fb"><span>{{max}}</span><span class="num"><input id="rmax" value="100k" inputmode="decimal"><i>Ω</i></span></label>
+        <label class="f" data-m="find fb"><span>{{series}}</span><select id="es"><option>E6</option><option>E12</option><option selected>E24</option><option>E96</option></select></label>
+        <label class="f"><span>{{tol}}</span><select id="tol"><option value="0.1">0,1 %</option><option value="1" selected>1 %</option><option value="2">2 %</option><option value="5">5 %</option></select></label>
+      </fieldset>
+    </section>
+    <section class="panel" id="p_list"><h2>{{best}}</h2><table class="tbl" id="list"></table></section>
+  </div>
+  <section class="panel sticky">
+    <h2>{{result}}</h2>
+    <div class="result"><div class="big" id="o_v">–</div><div class="hint" id="o_r"></div></div>
+    <dl class="rows">
+      <dt id="t_err">{{error}}</dt><dd id="o_err"></dd>
+      <dt>{{range}}</dt><dd id="o_range"></dd>
+      <dt>{{current}}</dt><dd id="o_i"></dd>
+      <dt>{{power}}</dt><dd id="o_p"></dd>
+      <dt id="t_rth">{{rth}}</dt><dd id="o_rth"></dd>
+    </dl>
+    <div class="err" id="err" hidden></div>
+    <div class="sheet" style="margin-top:16px"><svg id="diag" viewBox="0 0 320 180" aria-hidden="true"></svg></div>
+  </section>
+</div>

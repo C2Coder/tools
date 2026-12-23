@@ -1,0 +1,28 @@
+<div class="layout">
+  <div class="stack">
+    <section class="panel">
+      <fieldset>
+        <label class="f full"><span>{{pattern}}</span><span class="num"><i>/</i><input id="re" autocomplete="off" spellcheck="false" autocapitalize="off"><i id="fl">/g</i></span></label>
+        <div class="full chips" id="flags">
+          <label class="chk"><input type="checkbox" id="f_i"><span><b>i</b> {{fi}}</span></label>
+          <label class="chk"><input type="checkbox" id="f_m"><span><b>m</b> {{fm}}</span></label>
+          <label class="chk"><input type="checkbox" id="f_s"><span><b>s</b> {{fs}}</span></label>
+          <label class="chk"><input type="checkbox" id="f_u"><span><b>u</b> Unicode</span></label>
+        </div>
+        <label class="f full"><span>{{text}}</span><textarea class="code" id="in" spellcheck="false"></textarea></label>
+      </fieldset>
+      <div class="err" id="err" hidden></div>
+    </section>
+    <section class="panel"><h2>{{matches}}</h2><pre class="code" id="hl"></pre></section>
+    <section class="panel">
+      <div class="head"><h2>{{replace}}</h2><button type="button" class="btn sm" data-copy="res">{{c.copy}}</button></div>
+      <input id="rep" autocomplete="off" spellcheck="false" placeholder="$1, $&lt;name&gt;, $&amp;" aria-label="{{replace}}">
+      <pre class="code" id="res" style="margin-top:12px"></pre>
+    </section>
+  </div>
+  <section class="panel sticky">
+    <h2>{{found}}</h2>
+    <div class="result"><div class="big" id="n">0</div></div>
+    <div class="list" id="list"></div>
+  </section>
+</div>

@@ -1,0 +1,2 @@
+.layout > .stack > .sticky { position: static; }
+@media (max-width: 560px) { .head { flex-wrap: wrap; } }

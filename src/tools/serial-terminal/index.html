@@ -1,0 +1,34 @@
+<div class="wrap stack">
+  <div class="err" id="nosup" hidden>{{nosupport}}</div>
+  <section class="panel">
+    <div class="opts">
+      <label class="f"><span>Baud</span><input id="baud" list="bauds" value="115200" inputmode="numeric" autocomplete="off"><datalist id="bauds"><option>9600</option><option>19200</option><option>38400</option><option>57600</option><option>115200</option><option>230400</option><option>460800</option><option>921600</option></datalist></label>
+      <label class="f"><span>{{data}}</span><select id="bits"><option>8</option><option>7</option></select></label>
+      <label class="f"><span>{{parity}}</span><select id="par"><option value="none">{{p.none}}</option><option value="even">{{p.even}}</option><option value="odd">{{p.odd}}</option></select></label>
+      <label class="f"><span>{{stop}}</span><select id="stop"><option>1</option><option>2</option></select></label>
+      <label class="f"><span>RTS/CTS</span><select id="flow"><option value="none">{{off}}</option><option value="hardware">{{on}}</option></select></label>
+      <button type="button" class="btn primary" id="con">{{connect}}</button>
+    </div>
+    <div class="err" id="err" hidden></div>
+  </section>
+  <section class="panel">
+    <div class="chips bar2">
+      <div class="seg" id="view"><button type="button" data-v="text" class="on">Text</button><button type="button" data-v="hex">Hex</button><button type="button" data-v="plot">{{plot}}</button></div>
+      <label class="chk"><input type="checkbox" id="time">{{time}}</label>
+      <label class="chk"><input type="checkbox" id="echo" checked>{{echo}}</label>
+      <label class="chk"><input type="checkbox" id="dtr" checked>DTR</label>
+      <label class="chk"><input type="checkbox" id="rts" checked>RTS</label>
+      <span class="btns right"><button type="button" class="btn sm" id="save">{{save}}</button><button type="button" class="btn sm" id="clear">{{clear}}</button></span>
+    </div>
+    <pre class="code" id="log" tabindex="0"></pre>
+    <div class="sheet" id="plotbox" hidden><canvas id="plot"></canvas><div class="legend" id="legend"></div></div>
+    <form class="send" id="form">
+      <input id="msg" autocomplete="off" spellcheck="false" aria-label="{{send}}">
+      <select id="mode" aria-label="Text / hex"><option value="text">Text</option><option value="hex">Hex</option></select>
+      <select id="eol" aria-label="{{eol}}"><option value="">{{noeol}}</option><option value="n" selected>LF</option><option value="r">CR</option><option value="rn">CR+LF</option></select>
+      <button class="btn primary" id="send" disabled>{{send}}</button>
+      <button type="button" class="btn" id="keep">{{keep}}</button>
+    </form>
+    <div class="btns" id="macros"></div>
+  </section>
+</div>

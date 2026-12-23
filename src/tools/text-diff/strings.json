@@ -1,0 +1,34 @@
+{
+  "cs": {
+    "name": "Porovnání textů",
+    "card": "Rozdíly mezi dvěma texty nebo kódy po řádcích i slovech, s exportem do patche.",
+    "meta.title": "Porovnání dvou textů (diff) - C2Coder Tools",
+    "meta.description": "Porovnejte dva texty nebo zdrojové kódy online. Zvýraznění změněných řádků i slov, ignorování mezer a velikosti písmen, kopírování jako patch. Nic se neodesílá.",
+    "h1": "Porovnání dvou textů",
+    "old": "Původní",
+    "new": "Nový",
+    "ws": "Ignorovat mezery",
+    "ci": "Ignorovat velikost písmen",
+    "only": "Jen změny",
+    "swap": "Prohodit",
+    "patch": "Kopírovat patch",
+    "js.same": "Texty jsou stejné",
+    "js.diff": "Rozdíly"
+  },
+  "en": {
+    "name": "Text diff",
+    "card": "Differences between two texts or code files by line and word, with patch export.",
+    "meta.title": "Text Diff - Compare Two Texts - C2Coder Tools",
+    "meta.description": "Compare two texts or source files online. Highlights changed lines and words, can ignore whitespace and case, copies the result as a patch. Nothing is uploaded.",
+    "h1": "Compare two texts",
+    "old": "Original",
+    "new": "Changed",
+    "ws": "Ignore whitespace",
+    "ci": "Ignore case",
+    "only": "Changes only",
+    "swap": "Swap",
+    "patch": "Copy patch",
+    "js.same": "The texts are the same",
+    "js.diff": "Differences"
+  }
+}

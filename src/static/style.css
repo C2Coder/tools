@@ -18,7 +18,7 @@
 textarea.code { display: block; min-height: 160px; resize: vertical; }
 pre.code { margin: 0; padding: 10px 12px; background: var(--field); border: 1px solid var(--line); overflow: auto; max-height: 420px; }
 .head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
-.head h2 { margin: 0; }
+.head h2, .head .btns, .wrap.stack > section + section { margin: 0; }
 .chips .seg button { padding-inline: 11px; }
 .btn { white-space: nowrap; }
 .btn.sm { padding: 4px 9px; font-size: 12px; }

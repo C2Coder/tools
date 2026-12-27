@@ -21,7 +21,7 @@ LANGS = ("cs", "en")
 ROOT = Path(__file__).resolve().parent
 SRC = ROOT / "src"
 DIST = ROOT / "dist"
-PAGE_FILES = {"index.html", "strings.json", "favicon.svg", "drawing.svg"}  # everything else in a tool folder is copied as an asset
+PAGE_FILES = {"index.html", "strings.json", "drawing.svg"}  # everything else in a tool folder is copied as an asset
 VAR = re.compile(r"\{\{([\w.\-]+)\}\}")
 
 errors = []
@@ -324,7 +324,7 @@ def main():
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_text(text, encoding="utf-8")
     shutil.copytree(SRC / "static", DIST / "static")
-    shutil.copy(SRC / "static" / "favicon.svg", DIST / "favicon.svg")
+    shutil.copy(SRC / "static" / "icons" / "favicon.ico", DIST / "favicon.ico")
     for slug, d in pages.items():
         for f in d.rglob("*"):
             if f.is_file() and f.relative_to(d).as_posix() not in PAGE_FILES:
@@ -337,8 +337,7 @@ def main():
         if tool.get("host") and tool["slug"] in pages:
             root, d = DIST / own_dir(tool), pages[tool["slug"]]
             write_root(root, tool["host"], tool_strings[tool["slug"]]["en"]["name"], [""], {"": d})
-            icon = d / "favicon.svg"
-            shutil.copy(icon if icon.is_file() else SRC / "static" / "favicon.svg", root / "favicon.svg")
+            shutil.copy(SRC / "static" / "icons" / "favicon.ico", root / "favicon.ico")
     print(f"Built {len(out)} pages into {DIST}")
 
 
